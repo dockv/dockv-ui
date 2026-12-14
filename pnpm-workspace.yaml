@@ -1,3 +1,7 @@
+overrides:
+  cross-spawn: ^7.1.1 # 修复 Dependabot 告警：跨平台命令注入
+  ws: ^8.23.2 # 修复 Dependabot 告警：pong 内存耗尽 DoS
+
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
