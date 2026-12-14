@@ -1,0 +1,27 @@
+@use "sass:string";
+
+// 多语言字体栈
+// 简 / 繁 / 日 / 韩汉字字形不同：各自把自己语种的 Noto 与系统字体排在前面，
+// 避免被其他语种已安装的 CJK 字体抢先渲染（Issue #40）。
+// Segoe UI 排在该语种系统字体之后：Windows 下中英若分属两种字体，基线会错位（semi-design#3276）。
+// 用 string.unquote 保留字体名双引号，否则插值进自定义属性时引号会被去掉。
+
+// 简体中文：默认栈，zh / zh-CN / zh-Hans 使用
+$font-family-sc: string.unquote(
+  '"Noto Sans", "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", sans-serif'
+);
+
+// 繁体中文：zh-TW / zh-HK / zh-MO / zh-Hant
+$font-family-tc: string.unquote(
+  '"Noto Sans", "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", "Segoe UI", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif'
+);
+
+// 日文：ja / ja-JP
+$font-family-jp: string.unquote(
+  '"Noto Sans", "Noto Sans JP", -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Segoe UI", "Noto Sans SC", "Noto Sans TC", "Noto Sans KR", sans-serif'
+);
+
+// 韩文：ko / ko-KR
+$font-family-kr: string.unquote(
+  '"Noto Sans", "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", sans-serif'
+);

@@ -1,3 +1,5 @@
+@use "./font" as font;
+
 body,
 :host {
   // 字号 (Font Size) 1rem = 16px
@@ -21,20 +23,9 @@ body,
   --dockv-line-height: 1.571;
 
   // 字体 (Font Family)
-  --dockv-font-family-base:
-    "Noto Sans",          /* English & Number & Symbol */
-    "Noto Sans JP",       /* 日本語 (Japanese) */
-    "Noto Sans SC",       /* 简体中文 (Simplified Chinese) */
-    "Noto Sans TC",       /* 繁体中文 (Traditional Chinese) */
-    "Noto Sans KR",       /* 한국어 (Korean) */
-    /* Apple */
-    -apple-system,
-    "PingFang SC",
-    /* Windows */
-    "Microsoft YaHei",
-    "Segoe UI",
-    /* System */
-    sans-serif;
+  // 默认值（简体优先），实际字体由文件末尾按 lang 的规则决定。
+  // 业务方在 body / 容器上写同名变量即可替换，且优先于默认规则。
+  --dockv-font-family-base: #{font.$font-family-sc};
 
   // 圆角 (Border Radius)
   --dockv-border-radius-sm: 3px;
@@ -63,4 +54,34 @@ body,
   --dockv-spacing-xl: 1.5rem;
   --dockv-spacing-2xl: 2rem;
   --dockv-spacing-3xl: 2.5rem;
+}
+
+// ── 字体按语言切换 ──
+// 简 / 繁 / 日 / 韩汉字字形不同，字体栈谁在前就用谁；排错会串字形（Issue #40）。
+// 规则从泛到具体排列，后写的覆盖先写的；业务方自定义 --dockv-font-family-base 仍然优先。
+//   body:where(:lang(...))   整页生效
+//   :where([lang]:lang(...)) 只作用于带 lang 的元素（子树 / 组件宿主）
+
+// 简体兜底：所有 zh 开头的标签 和 匹配简体中文
+body:where(:lang(zh), :lang(zh-CN), :lang(zh-Hans)),
+:where([lang]:lang(zh), [lang]:lang(zh-CN), [lang]:lang(zh-Hans)) {
+  --dockv-font-family-base: #{font.$font-family-sc};
+}
+
+// 繁体：zh-TW / zh-HK / zh-MO / zh-Hant（覆盖上面的 zh）
+body:where(:lang(zh-TW), :lang(zh-HK), :lang(zh-MO), :lang(zh-Hant)),
+:where([lang]:lang(zh-TW), [lang]:lang(zh-HK), [lang]:lang(zh-MO), [lang]:lang(zh-Hant)) {
+  --dockv-font-family-base: #{font.$font-family-tc};
+}
+
+// 日文：ja / ja-JP
+body:where(:lang(ja)),
+:where([lang]:lang(ja)) {
+  --dockv-font-family-base: #{font.$font-family-jp};
+}
+
+// 韩文：ko / ko-KR
+body:where(:lang(ko)),
+:where([lang]:lang(ko)) {
+  --dockv-font-family-base: #{font.$font-family-kr};
 }

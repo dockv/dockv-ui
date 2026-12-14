@@ -264,21 +264,39 @@ const d_grey   = [ { name:'0', hsl:'214,11%,12%', color:'#ffffff' }, { name:'1',
 
 ### 字体族
 
-覆盖中/日/英/韩多语言场景，优先使用 `Noto Sans` 系列，回退到系统字体：
+覆盖中/日/英/韩多语言场景，默认以简体中文优先，并基于 CSS `:lang()` 按 `lang` 属性自动切换对应语种的 `Noto Sans` 与系统字体回退顺序（支持子树及组件宿主局部 `lang`）：
 
 ```css
+/* 默认 / :lang(zh) */
 --dockv-font-family-base:
-  "Noto Sans", /* English & Number & Symbol */ 
-  "Noto Sans JP", /* 日本語 */ 
-  "Noto Sans SC", /* 简体中文 */ 
-  "Noto Sans TC", /* 繁体中文 */ 
-  "Noto Sans KR", /* 한국어 */ 
+  "Noto Sans",
+  "Noto Sans SC",
   -apple-system,
-  "PingFang SC", 
-  "Microsoft YaHei", 
-  "Segoe UI", 
+  "PingFang SC",
+  "Microsoft YaHei",
+  "Segoe UI",
+  "Noto Sans TC",
+  "Noto Sans JP",
+  "Noto Sans KR",
   sans-serif;
 ```
+
+> [!NOTE] Segoe UI 的位置
+>
+> `Segoe UI` 排在各语种系统字体之后。Windows 上若拉丁字符命中 `Segoe UI`、汉字回退到中文字体，两种字体的 ascent/descent 不同，汉字会相对英文向下偏移（参考 [semi-design#3276](https://github.com/DouyinFE/semi-design/pull/3276)）。
+>
+> 未加载或未安装 Noto Sans 时，Windows 上中英文都命中同一中文字体（简中 `Microsoft YaHei`、繁中 `Microsoft JhengHei`、日文 `Yu Gothic UI`、韩文 `Malgun Gothic`），基线一致；macOS 因 `-apple-system` / `PingFang` 在前，行为不变。
+
+| 语言匹配（`:lang()`） | 优先字体回退 |
+| --- | --- |
+| 默认 / `zh`（含 `zh-CN`、`zh-SG`、`zh-Hans`） | `"Noto Sans"` → `"Noto Sans SC"` → `PingFang SC` / `Microsoft YaHei` → `"Segoe UI"` |
+| `zh-TW` / `zh-HK` / `zh-MO` / `zh-Hant` | `"Noto Sans"` → `"Noto Sans TC"` → `PingFang TC` / `Microsoft JhengHei` → `"Segoe UI"` |
+| `ja`（含 `ja-JP`） | `"Noto Sans"` → `"Noto Sans JP"` → `Hiragino Sans` / `Yu Gothic UI` / `Meiryo` → `"Segoe UI"` |
+| `ko`（含 `ko-KR`） | `"Noto Sans"` → `"Noto Sans KR"` → `Apple SD Gothic Neo` / `Malgun Gothic` → `"Segoe UI"` |
+
+> [!TIP] 自定义字体覆盖
+>
+> `:lang()` 规则使用低权重选择器（`body:where(:lang(...))` 与 `:where([lang]:lang(...))`），业务方在 `body` 或容器上自定义 `--dockv-font-family-base` 时仍可正常覆写。
 
 ## 圆角
 
