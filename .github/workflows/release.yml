@@ -63,6 +63,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${GITHUB_REF_NAME}"
+          # 提交链接前缀：notes 里用显式 Markdown 链接，hash 两侧留空格、不加括号，
+          # 避免紧贴非 ASCII 标点时 GitHub 不把短 hash 解析成 commit 链接
+          REPO_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
 
           # 标记是否为预览版（含 -pre/-beta/-alpha/-rc 等 SemVer 预发布后缀），是则标 prerelease
           PRERELEASE_FLAG=""
@@ -85,7 +88,7 @@ jobs:
           # 提交信息形如「<emoji> <type>: <subject>」（如「✨ feat: 新增 Tag 标签组件」），
           # 不能直接用 --grep="^feat"，因为行首是 emoji；改为先取全部标题再按类型过滤。
           commit_lines() {
-            git log ${RANGE} --pretty=format:"- %s（%h）" 2>/dev/null || true
+            git log ${RANGE} --pretty=format:"- %s [%h](${REPO_URL}/commit/%H)" 2>/dev/null || true
             echo
           }
 

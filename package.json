@@ -32,6 +32,7 @@
     "./es": "./dist/dockv-ui.es.js",
     "./umd": "./dist/dockv-ui.umd.js",
     "./styles": "./dist/dockv-ui.css",
+    "./locales/*.json": "./dist/locales/*.json",
     "./dist/*": "./dist/*"
   },
   "files": [
@@ -41,10 +42,14 @@
     "dev": "pnpm dev:docs & pnpm dev:storybook",
     "dev:docs": "vitepress dev docs",
     "dev:storybook": "storybook dev -p 6006",
-    "build": "tsc --noEmit && pnpm build:components && pnpm build:styles && pnpm build:types",
+    "test": "vitest run --project=unit",
+    "test:browser": "vitest run --project=storybook",
+    "test:coverage": "vitest run --project=unit --coverage",
+    "build": "tsc --noEmit && pnpm build:components && pnpm build:styles && pnpm build:types && pnpm build:locales",
     "build:types": "tsc -p tsconfig.build.json",
     "build:components": "tsc --noEmit && vite build && vite build --mode umd",
     "build:styles": "tsx scripts/build-styles.ts",
+    "build:locales": "tsx scripts/build-locales.ts",
     "build:all": "pnpm build && pnpm build:docs && pnpm build:storybook",
     "build:docs": "vitepress build docs",
     "build:storybook": "storybook build",

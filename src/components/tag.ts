@@ -2,6 +2,7 @@ import { LitElement, html, unsafeCSS } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import styles from "../styles/components/tag.scss?inline";
 import "./icon.ts"; // 标签内部依赖 <dv-icon> 渲染前后缀图标 / 图片
+import { LocaleController } from "../locale/controller.ts";
 
 /** 标签系统状态语义色（消费全局功能色 Token） */
 export const TAG_TYPES = ["success", "warning", "danger"] as const;
@@ -147,6 +148,9 @@ export class Tag extends LitElement {
   /** 内部状态：默认插槽的纯文本（供事件 detail.text 使用） */
   @state()
   private _text = "";
+
+  /** 语言包解析：跟随最近祖先 lang 重渲染内置文案 */
+  private _locale = new LocaleController(this);
 
   /** 组件样式（通过 Vite ?inline 编译为纯 CSS 字符串） */
   static styles = unsafeCSS(styles);
@@ -315,12 +319,16 @@ export class Tag extends LitElement {
               size=${this.suffixImage ? "var(--dockv-tag-image-size)" : "inherit"}></dv-icon
           ></span>`
         : "";
+    // 关闭按钮文案：title 供鼠标悬停，aria-label 供读屏，共用同一份本地化结果
+    const removeLabel = this._locale.t("tag.remove");
     const closeEl = closable
       ? html`<button
           part="close"
           type="button"
           class="dockv-tag-close"
-          aria-label="移除标签"
+          title=${removeLabel}
+          aria-label=${removeLabel}
+          lang=${this._locale.locale}
           @click=${this._handleClose}
           ><svg
             viewBox="0 0 16 16"
@@ -364,6 +372,7 @@ export class Tag extends LitElement {
         style=${style}
         role=${checkable ? "checkbox" : undefined}
         tabindex=${tabindex}
+        dir=${this._locale.dir}
         aria-checked=${ariaChecked}
         aria-disabled=${this.disabled ? "true" : undefined}
         @click=${this._handleClick}

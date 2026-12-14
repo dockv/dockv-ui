@@ -38,3 +38,28 @@ export type {
   ProgressColor,
   ProgressColorStop,
 } from "./components/notification.ts";
+
+// locale 语言包
+export {
+  DEFAULT_LOCALE,
+  ensureLocale,
+  getDefaultLocale,
+  getEffectiveLocale,
+  getLocaleDirection,
+  isLocaleRegistered,
+  LocaleValidationError,
+  MESSAGE_SCHEMA,
+  registerLocale,
+  registerLocaleLoader,
+  setDefaultLocale,
+  t,
+  validateLocale,
+} from "./locale/index.ts";
+export type {
+  LocaleLoader,
+  MessageArgs,
+  MessageKey,
+  Messages,
+  MessageValues,
+} from "./locale/index.ts";
+export { LocaleController } from "./locale/controller.ts";
