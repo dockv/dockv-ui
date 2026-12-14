@@ -92,6 +92,14 @@ export class Button extends LitElement {
   @property({ type: Boolean, reflect: true })
   loading = false;
 
+  /** 无障碍标签，透传到内部原生 button */
+  @property({ type: String, attribute: "aria-label" })
+  ariaLabel = "";
+
+  /** 悬停提示，透传到内部原生 button */
+  @property({ type: String, attribute: "title" })
+  buttonTitle = "";
+
   /**
    * 原生 button 的表单行为 type（submit / reset / button）
    * 与颜色语义 `type` 完全分离，禁止互相透传
@@ -199,7 +207,7 @@ export class Button extends LitElement {
     // 属性图标（loading 时强制替换为 spinner）
     const iconName = this.loading ? "svg-spinners:180-ring" : this.icon;
     const attrIconEl = iconName
-      ? html`<span class="dockv-button-icon"
+      ? html`<span class="dockv-button-icon" aria-hidden="true"
           ><dv-icon icon=${iconName} size="20px"></dv-icon
         ></span>`
       : "";
@@ -252,6 +260,9 @@ export class Button extends LitElement {
         class=${classes}
         style=${style}
         ?disabled=${this.disabled}
+        aria-label=${this.ariaLabel || undefined}
+        aria-busy=${this.loading ? "true" : undefined}
+        title=${this.buttonTitle || undefined}
         @click=${this._handleClick}
         @contextmenu=${(e: Event) => e.preventDefault()}>
         ${content}

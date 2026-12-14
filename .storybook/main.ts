@@ -4,7 +4,6 @@ const config: StorybookConfig = {
   // 必须明确目录层级，不能用 src/**/*，会导致自动导入dist生成的文件
   // 会被一并索引，因缺少 default export 导致构建失败。
   stories: [
-    '../src/**/*.mdx',
     '../src/stories/*.stories.@(js|jsx|mjs|ts|tsx)'
   ],
   addons: [

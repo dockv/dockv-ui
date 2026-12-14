@@ -83,6 +83,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  // 图标只是装饰内容：让 hover/点击落回原生 button，title 与 aria 状态由 button 承载
+  pointer-events: none;
   // 高度由内部 <dv-icon size> 控制，宽度按图标原始比例自适应（自然撑开）
 }
 

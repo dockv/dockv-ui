@@ -5,6 +5,7 @@ import { ref } from "lit/directives/ref.js";
 import styles from "../styles/components/notification.scss?inline";
 import "./icon.ts";
 import "./button.ts";
+import { LocaleController } from "../locale/controller.ts";
 
 /** 通知类型（语义色） */
 export type NotificationType = "info" | "success" | "warning" | "error";
@@ -176,6 +177,9 @@ export class NotificationCard extends LitElement {
   @property({ type: String, attribute: "notification-id" })
   notificationId = "";
 
+  /** 语言包解析：跟随最近祖先 lang 重渲染内置无障碍文案 */
+  private _locale = new LocaleController(this);
+
   /** 内部状态：动画阶段（'' 未开始 / 'show' 进入 / 'hide' 退出）。@state 驱动重渲染以切换动画 class */
   @state()
   private _animation: "" | "show" | "hide" = "";
@@ -307,6 +311,7 @@ export class NotificationCard extends LitElement {
         : "";
 
     // 关闭按钮容器同时拦截 dv-click（自定义事件）与原生 click，阻止其冒泡到卡片与宿主
+    const closeLabel = this._locale.t("notification.close");
     const closeEl = this.showClose
       ? html`<div
           class="dockv-notification-close"
@@ -318,7 +323,11 @@ export class NotificationCard extends LitElement {
             variant="ghost"
             size="xs"
             square
-            icon="material-symbols:close"></dv-button>
+            icon="material-symbols:close"
+            aria-label=${closeLabel}
+            title=${closeLabel}
+            lang=${this._locale.locale}
+            dir=${this._locale.dir}></dv-button>
         </div>`
       : "";
 
@@ -335,6 +344,7 @@ export class NotificationCard extends LitElement {
       <div
         class="dockv-notification-card dockv-notification-${this.variant} ${typeClass} ${animClass}"
         style=${this._getInlineStyle()}
+        dir=${this._locale.dir}
         @click=${this._handleClick}>
         ${iconEl}
         <div class="dockv-notification-body">${titleEl} ${contentEl}</div>
