@@ -69,6 +69,15 @@ jobs:
           mkdir -p release-assets
           zip -r "release-assets/dockv-ui-preview.zip" dist
 
+      # preview Release 绑定在 preview tag 上，Release API 无法改 tag 指向；
+      # 故每次 push main 把 tag 强制前移到当前提交，Release 页面/源码包随之更新。
+      # 必须早于 Update preview release：首次创建 Release 时会锚定到已前移的新位置。
+      - name: Move preview tag
+        if: github.event_name == 'push' # 仅 push main 时移动，PR 检查不动 tag
+        run: |
+          git tag -f preview HEAD
+          git push --force origin refs/tags/preview
+
       # 把 dist 产物附加到固定 preview prerelease（覆盖更新），实现"最新 main 构建即最新预览版"
       - name: Update preview release
         if: github.event_name == 'push' # 仅 push main 时更新，PR 检查不更新
