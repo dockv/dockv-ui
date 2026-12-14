@@ -9,6 +9,7 @@ import en_US from "../../../src/locale/lang/en-US.json";
 import ja_JP from "../../../src/locale/lang/ja-JP.json";
 
 import Card from "../components/Card.vue";
+import LocaleDemo from "../components/LocaleDemo.vue";
 import ColorToken from "../components/ColorToken.vue";
 import FontToken from "../components/FontToken.vue";
 import IconSizeToken from "../components/IconSizeToken.vue";
@@ -70,6 +71,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     app.component("Card", Card);
+    app.component("LocaleDemo", LocaleDemo);
     app.component("Palette", Palette);
     app.component("ColorToken", ColorToken);
     app.component("FontToken", FontToken);
