@@ -4,9 +4,12 @@ import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
 import "./style.scss";
 
-import "../../../src/index";
+import { registerLocale } from "../../../src/index";
+import en_US from "../../../src/locale/lang/en-US.json";
+import ja_JP from "../../../src/locale/lang/ja-JP.json";
 
 import Card from "../components/Card.vue";
+import LocaleDemo from "../components/LocaleDemo.vue";
 import ColorToken from "../components/ColorToken.vue";
 import FontToken from "../components/FontToken.vue";
 import IconSizeToken from "../components/IconSizeToken.vue";
@@ -17,6 +20,10 @@ import SpacingToken from "../components/SpacingToken.vue";
 import ThemeToggle from "../components/ThemeToggle.vue";
 import TagMatrix from "../components/TagMatrix.vue";
 import TagSizeShapeMatrix from "../components/TagSizeShapeMatrix.vue";
+
+// 文档站需要演示多语言切换，注册官方语言包；真实项目按需自行注册或配置 loader。
+registerLocale("en-US", en_US);
+registerLocale("ja-JP", ja_JP);
 
 /**
  * 显式把自定义元素注册为 Vue 组件。
@@ -64,6 +71,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     app.component("Card", Card);
+    app.component("LocaleDemo", LocaleDemo);
     app.component("Palette", Palette);
     app.component("ColorToken", ColorToken);
     app.component("FontToken", FontToken);

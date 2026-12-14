@@ -7,6 +7,7 @@
     "lib": ["ES2023", "DOM"],
     "types": ["vite/client", "node"],
     "allowArbitraryExtensions": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
 
     /* Bundler mode */

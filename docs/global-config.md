@@ -70,41 +70,129 @@ body[theme-mode="dark"], .dockv-theme-mode-dark, :host([theme-mode="dark"]), :ho
 
 ## 国际化
 
-### 语言（lang）
+### 多语言（lang）
 
-控制组件内置文案（如日期选择器的月份名、无数据提示等）。
+#### 看效果
 
-| 值 | 说明 |
-|---|---|
-| `zh-CN` | 简体中文 |
-| `en-US` | 英文 |
-| `ja-JP` | 日文 |
-| ... | 其他标准 [BCP47](https://mdn.org.cn/en-US/docs/Glossary/BCP_47_language_tag) 语言标签 |
-| `auto` | 自动判断（默认值），优先级：localStorage > cookie > 浏览器/系统 |
+点下面的按钮切换语言，标签和通知卡片关闭按钮的 `aria-label`、悬停提示会跟着变：
 
-### 使用方式
+<LocaleDemo />
+
+#### 使用方法
+
+`lang` 写在任意一层容器或组件上即可；写在哪层，哪层下面的组件就用哪种语言。组件自己的 `lang` 优先于祖先。
 
 ```html
 <html lang="zh-CN">
   <body>
-    <dv-date-picker></dv-date-picker>
+    <dv-tag closable>标签</dv-tag>
 
-    <!-- 日语歌词片段，屏幕阅读器自动切换日语音韵，组件文案也跟随 -->
+    <div lang="en-US">
+      <dv-tag closable>Tag</dv-tag>
+    </div>
+
     <div lang="ja-JP">
-      <p>桜の舞う空の下で</p>
-      <dv-date-picker></dv-date-picker>  <!-- 月份显示为「1月」而非「January」 -->
+      <dv-tag closable>タグ</dv-tag>
+      <dv-tag lang="en-US" closable>Tag</dv-tag>
     </div>
   </body>
 </html>
 ```
 
-组件内部通过读取**最近祖先**的 `lang` 属性决定文案语言。值为 `auto` 或未设置时，按以下优先级解析：
+查找顺序：
 
-1. `localStorage` 中的用户偏好
-2. 浏览器 cookie
-3. `navigator.language`（浏览器/系统语言）
+1. 组件自己的 `lang`；
+2. 最近的祖先 `lang`，一层层往上；
+3. `body` / `html` 的 `lang`；
+4. 都没有，使用默认语言（初始为内置 `zh-CN`）。
 
-解析结果仅存在于组件内部，**不回写到 DOM 属性**上（与 `theme-mode` 不同，`lang` 由 JS 直接消费，不依赖 CSS 选择器）。
+- 不读取 `localStorage`、cookie 或浏览器语言；要跟随浏览器语言，由业务代码自己写 `<html lang>`。
+- `lang=""` 断开继承，直接回退默认语言；`auto`、空白或非法值也回退默认语言。
+- 同一页面可混用多种语言，互不影响。
+- 当前语言包还没加载好时，先用祖先链上最近可用的语言包，实在没有才用默认语言。例如 `<html lang="zh-CN"><div lang="en-US"><div lang="ja-JP">` 中，日文包加载完前先用英文显示，加载完自动切日文。
+
+#### 语言包与切换
+
+默认只有内置的 `zh-CN`，其他语言需要先注册：
+
+```ts
+import en_US from "dockv-ui/locales/en-US.json";
+import { registerLocale } from "dockv-ui";
+
+registerLocale("en-US", en_US);
+```
+
+官方语言包文件放在 `dist/locales/`，文件名用连字符：`zh-CN.json`、`en-US.json`、`ja-JP.json`。HTML `lang`、字符串标签和 API 参数都用连字符；只有 TS 变量名不能带 `-` 时才用 `zh_CN`。解析兼容大小写和下划线。
+
+匹配顺序：精确匹配（`en-US`）→ 去掉最后一个子标签（`en-GB` → `en`）→ 同语言前缀（`en` → `en-US`）→ 默认语言。
+
+运行时改 `lang` 即可切换，已渲染的组件会自动更新：
+
+```ts
+document.documentElement.lang = "ja-JP";
+```
+
+只切换局部时，改对应容器的 `lang`：
+
+```ts
+document.querySelector("#japanese-section")?.setAttribute("lang", "ja-JP");
+```
+
+默认语言初始为 `zh-CN`，也可以改：
+
+```ts
+import en_US from "dockv-ui/locales/en-US.json";
+import { registerLocale, setDefaultLocale } from "dockv-ui";
+
+registerLocale("en-US", en_US);
+setDefaultLocale("en-US");
+```
+
+- 默认语言包必须同步可用且 key 完整，不能靠异步 loader，否则首屏会空白或闪烁。
+- `setDefaultLocale()` 只改默认值，不会修改 DOM；没有 `lang` 的组件会使用新的默认语言。
+
+#### 按需加载
+
+```ts
+import { registerLocaleLoader } from "dockv-ui";
+
+registerLocaleLoader({
+  "ja-JP": () => import("dockv-ui/locales/ja-JP.json"),
+});
+```
+
+组件发现当前语言未注册但配置了 loader 时会自动加载：加载期间先用祖先链回退显示，加载完成自动切换，失败则给出警告并继续用回退语言。
+
+#### 自定义与覆盖
+
+可以覆盖官方包的个别文案，也可以只写部分 key：
+
+```ts
+import en_US from "dockv-ui/locales/en-US.json";
+import { registerLocale } from "dockv-ui";
+
+// 覆盖个别文案
+registerLocale("en-US", { ...en_US, "tag.remove": "Dismiss" });
+
+// 只写部分 key（非默认语言包）
+registerLocale("ja-JP", { "tag.remove": "削除" });
+```
+
+完整性规则：
+
+| 来源 | 是否必须完整 | 不完整时 |
+|---|---|---|
+| 内置/官方包 | 必须完整 | `pnpm build:locales` 构建前校验失败，阻断构建 |
+| 默认兜底包 | 必须完整 | 注册或设为默认时拒绝 |
+| 动态加载包（loader） | 可以缺 key | 缺的 key 回退默认包，并警告 |
+| 同步自定义包（非默认） | 可以缺 key | 缺的 key 回退默认包，并警告 |
+
+- 缺 key 时直接警告，不区分开发/生产环境；同一 `tag:key` 只警告一次。
+- 非对象、非字符串、多余 key、占位符不一致属于结构错误，注册时抛出 `LocaleValidationError`，不会登记。
+
+#### 书写方向
+
+`getLocaleDirection(tag)` 返回 `"ltr"` 或 `"rtl"`，`LocaleController.dir` 使用它；方向跟随声明的 `lang`，不会因为语言包回退而改变。`tag`、`notification` 等需要方向的组件会设置内部 `dir`。
 
 ### 时区（timezone）
 
@@ -117,11 +205,11 @@ body[theme-mode="dark"], .dockv-theme-mode-dark, :host([theme-mode="dark"]), :ho
 | IANA 时区 ID | `Asia/Shanghai`、`America/New_York` | 自动处理夏令时 |
 
 > [!tip]
-> - 推荐使用 IANA 时区 ID（如 `Asia/Shanghai`），它会自动计算夏令时偏移。 
+> - 推荐使用 IANA 时区 ID（如 `Asia/Shanghai`），它会自动计算夏令时偏移。
 > - UTC 偏移写法（如 `UTC+08:00`）内部会尝试映射到 IANA ID，映射不存在时视为固定偏移。
 > - `auto` 在子树局部覆盖上级时区时使用。
 
-### 使用方式
+#### 使用方式
 
 ```html
 <!-- 全局北京时间 -->
@@ -140,7 +228,7 @@ body[theme-mode="dark"], .dockv-theme-mode-dark, :host([theme-mode="dark"]), :ho
 </div>
 ```
 
-组件内部通过读取**最近祖先**的 `timezone` 属性决定时区。`auto` 的解析链路与 `lang` 相同，解析结果仅存在于组件内部，不回写 DOM。
+组件内部通过读取**最近祖先**的 `timezone` 属性决定时区。`auto` 的解析优先级与 `theme-mode` 相同（localStorage > cookie > 浏览器/系统），解析结果仅存在于组件内部，不回写 DOM。
 
 ---
 
@@ -172,18 +260,22 @@ Web Components 的天生优势就是**靠近 DOM**。用 HTML 属性做全局配
 </body>
 ```
 
-`theme-mode`、`lang`、`timezone` 三类配置均适用相同优先级规则：越靠近组件的属性权重越高。
+`theme-mode`、`lang`、`timezone` 适用相同优先级规则：越靠近组件的属性权重越高。
+
+- `theme-mode`、`timezone` 支持 `auto`，可显式声明以解除上级约束、重新走自动判断。
+- `lang` 是标准 HTML 属性，只按自身与最近祖先解析，查到 `body` / `html` 为止，不参与 `auto` 链，也不读取浏览器/系统语言。
+- 目标语言包暂不可用时，沿祖先语言链回退到最近可用的语言包，最后才使用默认语言。
 
 ### `auto` 的通用解析规则
 
-`auto` 在三类配置中都是**隐式默认值**，也支持显式声明（用于子树解除上级约束、重新走自动判断）。解析优先级统一为：
+`auto` 仅适用于 `theme-mode` / `timezone`，是它们的**隐式默认值**，也支持显式声明。解析优先级统一为：
 
 ```
 localStorage 中的 dockv-{key} 偏好
         ↓ 未找到
 document.cookie 中的 dockv-{key}
         ↓ 未找到
-浏览器/系统原生 API（navigator.language / prefers-color-scheme / Intl.DateTimeFormat）
+浏览器/系统原生 API（prefers-color-scheme / Intl.DateTimeFormat）
 ```
 
-`lang` 和 `timezone` 的解析结果保持在组件内存中（纯读，不回写 DOM）。`theme-mode` 因 CSS 依赖，通过追加 `.dockv-theme-mode-dark` / `.dockv-theme-mode-light` class 触发色盘切换，不修改 `theme-mode` 属性本身。
+`timezone` 的解析结果保持在组件内存中（纯读，不回写 DOM）。`theme-mode` 因 CSS 依赖，通过追加 `.dockv-theme-mode-dark` / `.dockv-theme-mode-light` class 触发色盘切换，不修改 `theme-mode` 属性本身。
