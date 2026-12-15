@@ -632,16 +632,16 @@ Notification.success({
 
 #### 属性
 
-| 属性        | 类型                                                | 默认值         |
-| ----------- | --------------------------------------------------- | -------------- |
-| `type`      | `'info'` \| `'success'` \| `'warning'` \| `'error'` | —（不设置）    |
-| `color`     | `string`                                            | —              |
-| `variant`   | `'normal'` \| `'soft'`                              | `'normal'`     |
-| `title`     | `string`                                            | `''`           |
-| `content`   | `string` \| `Node` \| `TemplateResult`              | `''`           |
-| `icon`      | `string` \| `false`                                 | 按 `type` 自动 |
-| `showClose` | `boolean`                                           | `true`         |
-| `progress`  | `boolean`                                           | `true`         |
+| 属性        | HTML 属性      | 类型                                                | 默认值         |
+| ----------- | -------------- | --------------------------------------------------- | -------------- |
+| `type`      | `type`         | `'info'` \| `'success'` \| `'warning'` \| `'error'` | —（不设置）    |
+| `color`     | `color`        | `string`                                            | —              |
+| `variant`   | `variant`      | `'normal'` \| `'soft'`                              | `'normal'`     |
+| `title`     | `title`        | `string`                                            | `''`           |
+| `content`   | `content`      | `string` \| `Node` \| `TemplateResult`              | `''`           |
+| `icon`      | `icon`         | `string` \| `false`                                 | 按 `type` 自动 |
+| `showClose` | `show-close`   | `boolean`                                           | `true`         |
+| `progress`  | `progress`     | `boolean`                                           | `true`         |
 
 #### 事件
 

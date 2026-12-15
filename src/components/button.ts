@@ -65,7 +65,7 @@ export class Button extends LitElement {
   icon = "";
 
   /** 图标位置（仅普通形状 + `icon` 属性路径时生效） */
-  @property({ type: String })
+  @property({ type: String, attribute: "icon-position" })
   iconPosition: "left" | "right" = "left";
 
   /** 正方形按钮（宽 = 高） */
@@ -77,7 +77,7 @@ export class Button extends LitElement {
   circle = false;
 
   /** 自定义圆角，覆盖默认圆角 */
-  @property({ type: String })
+  @property({ type: String, attribute: "border-radius" })
   borderRadius = "";
 
   /** 自定义按钮宽度，固定宽度（支持任意 CSS 长度，如 120px、10rem、50%） */

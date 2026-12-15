@@ -80,16 +80,16 @@
 
 带内容时，可以通过 `contentPosition` 指定内容在这条线上的位置，默认居中：
 
-<dv-divider contentPosition="left">靠左</dv-divider>
+<dv-divider content-position="left">靠左</dv-divider>
 <dv-divider>居中</dv-divider>
-<dv-divider contentPosition="center">居中</dv-divider>
-<dv-divider contentPosition="right">靠右</dv-divider>
+<dv-divider content-position="center">居中</dv-divider>
+<dv-divider content-position="right">靠右</dv-divider>
 
 ```html
-<dv-divider contentPosition="left">靠左</dv-divider> <dv-divider>居中</dv-divider>
+<dv-divider content-position="left">靠左</dv-divider> <dv-divider>居中</dv-divider>
 <!-- 默认居中 -->
-<dv-divider contentPosition="center">居中</dv-divider>
-<dv-divider contentPosition="right">靠右</dv-divider>
+<dv-divider content-position="center">居中</dv-divider>
+<dv-divider content-position="right">靠右</dv-divider>
 ```
 
 | 值       | 说明             |
@@ -107,13 +107,13 @@
 这段短线的占比由 CSS 变量 `--dockv-divider-min-line` 控制，可按需覆盖：
 
 <div style="display: flex; flex-direction: column; gap: 8px; margin: 8px 0;">
-  <dv-divider contentPosition="left">默认 15%</dv-divider>
-  <dv-divider contentPosition="left" style="--dockv-divider-min-line: 30%">靠左（30%）</dv-divider>
+  <dv-divider content-position="left">默认 15%</dv-divider>
+  <dv-divider content-position="left" style="--dockv-divider-min-line: 30%">靠左（30%）</dv-divider>
 </div>
 
 ```html
-<dv-divider contentPosition="left">靠左</dv-divider>
-<dv-divider contentPosition="left" style="--dockv-divider-min-line: 30%">靠左（30%）</dv-divider>
+<dv-divider content-position="left">靠左</dv-divider>
+<dv-divider content-position="left" style="--dockv-divider-min-line: 30%">靠左（30%）</dv-divider>
 ```
 
 > [!TIP] 15% 一般够用
@@ -142,18 +142,18 @@
 </div>
 ```
 
-## 线的样式（borderStyle）
+## 线的样式（border-style）
 
 用 `borderStyle` 切换线的样式，支持实线、虚线、点线三种：
 
 <dv-divider>实线</dv-divider>
-<dv-divider borderStyle="dashed">虚线</dv-divider>
-<dv-divider borderStyle="dotted">点线</dv-divider>
+<dv-divider border-style="dashed">虚线</dv-divider>
+<dv-divider border-style="dotted">点线</dv-divider>
 
 ```html
 <dv-divider>实线</dv-divider>
-<dv-divider borderStyle="dashed">虚线</dv-divider>
-<dv-divider borderStyle="dotted">点线</dv-divider>
+<dv-divider border-style="dashed">虚线</dv-divider>
+<dv-divider border-style="dotted">点线</dv-divider>
 ```
 
 | 值       | 说明         |
@@ -166,14 +166,14 @@
 
 默认线宽是 `1px`，虚线和点线样式在分割线较细的情况下不明显，需要把线加粗。线宽由 CSS 变量 `--dockv-divider-width` 控制：
 
-<dv-divider borderStyle="dashed">虚线 1px</dv-divider>
-<dv-divider borderStyle="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
-<dv-divider borderStyle="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
+<dv-divider border-style="dashed">虚线 1px</dv-divider>
+<dv-divider border-style="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
+<dv-divider border-style="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
 
 ```html
-<dv-divider borderStyle="dashed">虚线 1px</dv-divider>
-<dv-divider borderStyle="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
-<dv-divider borderStyle="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
+<dv-divider border-style="dashed">虚线 1px</dv-divider>
+<dv-divider border-style="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
+<dv-divider border-style="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
 ```
 
 ## 颜色（color）
@@ -256,12 +256,12 @@
 
 ### 属性
 
-| 属性            | 说明                             | 类型                            | 默认值       |
-| --------------- | -------------------------------- | ------------------------------- | ------------ |
-| direction       | 分割线方向                       | `horizontal` \| `vertical`      | `horizontal` |
-| contentPosition | 内容位置（仅横向且有内容时生效） | `left` \| `center` \| `right`   | `center`     |
-| borderStyle     | 线的样式                         | `solid` \| `dashed` \| `dotted` | `solid`      |
-| color           | 自定义线的颜色，覆盖默认结构色   | `string`                        | —            |
+| 属性            | HTML 属性       | 说明                             | 类型                            | 默认值       |
+| --------------- | --------------- | -------------------------------- | ------------------------------- | ------------ |
+| direction       | `direction`     | 分割线方向                       | `horizontal` \| `vertical`      | `horizontal` |
+| contentPosition | `content-position` | 内容位置（仅横向且有内容时生效） | `left` \| `center` \| `right`   | `center`     |
+| borderStyle     | `border-style`  | 线的样式                         | `solid` \| `dashed` \| `dotted` | `solid`      |
+| color           | `color`         | 自定义线的颜色，覆盖默认结构色   | `string`                        | —            |
 
 ### 插槽
 
