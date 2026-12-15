@@ -80,7 +80,7 @@ export const Default: Story = {
       title=${args.title}
       .icon=${args.icon}
       .content=${args.content}
-      ?showClose=${args.showClose}
+      ?show-close=${args.showClose}
       ?progress=${args.progress}
       style="--dockv-notification-progress: 60%"></dv-notification>
   `,
