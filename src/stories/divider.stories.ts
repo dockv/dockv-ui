@@ -52,8 +52,8 @@ export const Default: Story = {
   render: (args) => html`
     <dv-divider
       direction=${args.direction}
-      contentPosition=${args.contentPosition}
-      borderStyle=${args.borderStyle}
+      content-position=${args.contentPosition}
+      border-style=${args.borderStyle}
       color=${args.color}>
       或
     </dv-divider>
@@ -84,9 +84,9 @@ export const WithContent: Story = {
 /** 内容位置 contentPosition：两端始终有线，只改长短 */
 export const ContentPositions: Story = {
   render: () => html`
-    <dv-divider contentPosition="left">靠左</dv-divider>
+    <dv-divider content-position="left">靠左</dv-divider>
     <dv-divider>居中</dv-divider>
-    <dv-divider contentPosition="right">靠右</dv-divider>
+    <dv-divider content-position="right">靠右</dv-divider>
   `,
 };
 
@@ -107,17 +107,17 @@ export const Directions: Story = {
 export const BorderStyles: Story = {
   render: () => html`
     <dv-divider>实线</dv-divider>
-    <dv-divider borderStyle="dashed">虚线</dv-divider>
-    <dv-divider borderStyle="dotted">点线</dv-divider>
+    <dv-divider border-style="dashed">虚线</dv-divider>
+    <dv-divider border-style="dotted">点线</dv-divider>
   `,
 };
 
 /** 线宽 CSS 变量：虚线 / 点线需加宽才看得出断点 */
 export const LineWidth: Story = {
   render: () => html`
-    <dv-divider borderStyle="dashed">虚线 1px</dv-divider>
-    <dv-divider borderStyle="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
-    <dv-divider borderStyle="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
+    <dv-divider border-style="dashed">虚线 1px</dv-divider>
+    <dv-divider border-style="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
+    <dv-divider border-style="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
   `,
 };
 

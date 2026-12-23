@@ -22,63 +22,64 @@ body .dockv-theme-mode-light,
   --dockv-color-primary-hover: hsla(var(--dockv-blue-6), 1); // 悬浮态
   --dockv-color-primary-active: hsla(var(--dockv-blue-7), 1); // 激活态
   --dockv-color-primary-disabled: hsla(var(--dockv-blue-2), 1); // 禁用态
-  --dockv-color-primary-light: hsla(var(--dockv-blue-0), 1); // 浅色版本
-  --dockv-color-primary-light-hover: hsla(var(--dockv-blue-1), 1); // 浅色版本悬浮态
-  --dockv-color-primary-light-active: hsla(var(--dockv-blue-2), 1); // 浅色版本激活态
+  // 浅色版本：透明度与暗色模式保持一致（0.2 / 0.3 / 0.4），色号取色盘镜像对称的 4 号（暗色模式用 5 号）
+  --dockv-color-primary-light: hsla(var(--dockv-blue-4), 0.2);
+  --dockv-color-primary-light-hover: hsla(var(--dockv-blue-4), 0.3);
+  --dockv-color-primary-light-active: hsla(var(--dockv-blue-4), 0.4);
 
   // 次要颜色
   --dockv-color-secondary: hsla(var(--dockv-light-blue-5), 1);
   --dockv-color-secondary-hover: hsla(var(--dockv-light-blue-6), 1); // 悬浮态
   --dockv-color-secondary-active: hsla(var(--dockv-light-blue-7), 1); // 激活态
   --dockv-color-secondary-disabled: hsla(var(--dockv-light-blue-2), 1); // 禁用态
-  --dockv-color-secondary-light: hsla(var(--dockv-light-blue-0), 1); // 浅色版本
-  --dockv-color-secondary-light-hover: hsla(var(--dockv-light-blue-1), 1); // 浅色版本悬浮态
-  --dockv-color-secondary-light-active: hsla(var(--dockv-light-blue-2), 1); // 浅色版本激活态
+  --dockv-color-secondary-light: hsla(var(--dockv-light-blue-4), 0.2);
+  --dockv-color-secondary-light-hover: hsla(var(--dockv-light-blue-4), 0.3);
+  --dockv-color-secondary-light-active: hsla(var(--dockv-light-blue-4), 0.4);
 
   // 第三颜色
   --dockv-color-tertiary: hsla(var(--dockv-grey-5), 1);
   --dockv-color-tertiary-hover: hsla(var(--dockv-grey-6), 1); // 悬浮态
   --dockv-color-tertiary-active: hsla(var(--dockv-grey-7), 1); // 激活态
   --dockv-color-tertiary-disabled: hsla(var(--dockv-grey-2), 1); // 禁用态
-  --dockv-color-tertiary-light: hsla(var(--dockv-grey-0), 1); // 浅色版本
-  --dockv-color-tertiary-light-hover: hsla(var(--dockv-grey-1), 1); // 浅色版本悬浮态
-  --dockv-color-tertiary-light-active: hsla(var(--dockv-grey-2), 1); // 浅色版本激活态
+  --dockv-color-tertiary-light: hsla(var(--dockv-grey-4), 0.2);
+  --dockv-color-tertiary-light-hover: hsla(var(--dockv-grey-4), 0.3);
+  --dockv-color-tertiary-light-active: hsla(var(--dockv-grey-4), 0.4);
 
   // 信息色
   --dockv-color-info: hsla(var(--dockv-blue-5), 1);
   --dockv-color-info-hover: hsla(var(--dockv-blue-6), 1); // 悬浮态
   --dockv-color-info-active: hsla(var(--dockv-blue-7), 1); // 激活态
   --dockv-color-info-disabled: hsla(var(--dockv-blue-2), 1); // 禁用态
-  --dockv-color-info-light: hsla(var(--dockv-blue-0), 1); // 浅色版本
-  --dockv-color-info-light-hover: hsla(var(--dockv-blue-1), 1); // 浅色版本悬浮态
-  --dockv-color-info-light-active: hsla(var(--dockv-blue-2), 1); // 浅色版本激活态
+  --dockv-color-info-light: hsla(var(--dockv-blue-4), 0.2);
+  --dockv-color-info-light-hover: hsla(var(--dockv-blue-4), 0.3);
+  --dockv-color-info-light-active: hsla(var(--dockv-blue-4), 0.4);
 
   // 成功色
   --dockv-color-success: hsla(var(--dockv-green-5), 1);
   --dockv-color-success-hover: hsla(var(--dockv-green-6), 1); // 悬浮态
   --dockv-color-success-active: hsla(var(--dockv-green-7), 1); // 激活态
   --dockv-color-success-disabled: hsla(var(--dockv-green-2), 1); // 禁用态
-  --dockv-color-success-light: hsla(var(--dockv-green-0), 1); // 浅色版本
-  --dockv-color-success-light-hover: hsla(var(--dockv-green-1), 1); // 浅色版本悬浮态
-  --dockv-color-success-light-active: hsla(var(--dockv-green-2), 1); // 浅色版本激活态
+  --dockv-color-success-light: hsla(var(--dockv-green-4), 0.2);
+  --dockv-color-success-light-hover: hsla(var(--dockv-green-4), 0.3);
+  --dockv-color-success-light-active: hsla(var(--dockv-green-4), 0.4);
 
   // 警示色
   --dockv-color-warning: hsla(var(--dockv-orange-5), 1);
   --dockv-color-warning-hover: hsla(var(--dockv-orange-6), 1); // 悬浮态
   --dockv-color-warning-active: hsla(var(--dockv-orange-7), 1); // 激活态
   --dockv-color-warning-disabled: hsla(var(--dockv-orange-2), 1); // 禁用态
-  --dockv-color-warning-light: hsla(var(--dockv-orange-0), 1); // 浅色版本
-  --dockv-color-warning-light-hover: hsla(var(--dockv-orange-1), 1); // 浅色版本悬浮态
-  --dockv-color-warning-light-active: hsla(var(--dockv-orange-2), 1); // 浅色版本激活态
+  --dockv-color-warning-light: hsla(var(--dockv-orange-4), 0.2);
+  --dockv-color-warning-light-hover: hsla(var(--dockv-orange-4), 0.3);
+  --dockv-color-warning-light-active: hsla(var(--dockv-orange-4), 0.4);
 
   // 危险色
   --dockv-color-danger: hsla(var(--dockv-red-5), 1);
   --dockv-color-danger-hover: hsla(var(--dockv-red-6), 1); // 悬浮态
   --dockv-color-danger-active: hsla(var(--dockv-red-7), 1); // 激活态
   --dockv-color-danger-disabled: hsla(var(--dockv-red-2), 1); // 禁用态
-  --dockv-color-danger-light: hsla(var(--dockv-red-0), 1); // 浅色版本
-  --dockv-color-danger-light-hover: hsla(var(--dockv-red-1), 1); // 浅色版本悬浮态
-  --dockv-color-danger-light-active: hsla(var(--dockv-red-2), 1); // 浅色版本激活态
+  --dockv-color-danger-light: hsla(var(--dockv-red-4), 0.2);
+  --dockv-color-danger-light-hover: hsla(var(--dockv-red-4), 0.3);
+  --dockv-color-danger-light-active: hsla(var(--dockv-red-4), 0.4);
 
   // 填充色
   --dockv-color-fill-0: hsla(0, 0%, 0%, 0.04); // 填充色 - 默认态

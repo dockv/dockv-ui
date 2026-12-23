@@ -171,14 +171,14 @@
     <h2>Button · 图标（icon 属性 / slot 图标）</h2>
     <div class="row">
       <dv-button icon="material-symbols:home">首页</dv-button>
-      <dv-button icon="material-symbols:arrow-forward" iconPosition="right">下一步</dv-button>
+      <dv-button icon="material-symbols:arrow-forward" icon-position="right">下一步</dv-button>
       <dv-button icon="material-symbols:settings"></dv-button>
       <dv-button icon="material-symbols:add" variant="outline"></dv-button>
       <dv-button>
         <dv-icon icon="material-symbols:home"></dv-icon>
         slot 图标
       </dv-button>
-      <dv-button iconPosition="right">
+      <dv-button icon-position="right">
         slot 图标在右
         <dv-icon icon="material-symbols:home"></dv-icon>
       </dv-button>
@@ -216,10 +216,10 @@
 
     <h2>Button · 圆角（borderRadius）</h2>
     <div class="row">
-      <dv-button borderRadius="0">直角</dv-button>
-      <dv-button borderRadius="0.75rem">小圆角</dv-button>
-      <dv-button borderRadius="9999px">胶囊</dv-button>
-      <dv-button borderRadius="var(--dockv-border-radius-xl)">token xl</dv-button>
+      <dv-button border-radius="0">直角</dv-button>
+      <dv-button border-radius="0.75rem">小圆角</dv-button>
+      <dv-button border-radius="9999px">胶囊</dv-button>
+      <dv-button border-radius="var(--dockv-border-radius-xl)">token xl</dv-button>
     </div>
 
     <h2>Button · 禁用与加载（disabled / loading）</h2>
@@ -626,10 +626,10 @@
 
     <h2>Divider · 内容位置（contentPosition）</h2>
     <div class="row" style="flex-direction: column; align-items: stretch">
-      <dv-divider contentPosition="left">靠左</dv-divider>
+      <dv-divider content-position="left">靠左</dv-divider>
       <dv-divider>居中（默认）</dv-divider>
-      <dv-divider contentPosition="right">靠右</dv-divider>
-      <dv-divider contentPosition="left" style="--dockv-divider-min-line: 30%"
+      <dv-divider content-position="right">靠右</dv-divider>
+      <dv-divider content-position="left" style="--dockv-divider-min-line: 30%"
         >靠左 + 短线 30%</dv-divider
       >
     </div>
@@ -646,9 +646,9 @@
     <h2>Divider · 线型（borderStyle）与线宽（--dockv-divider-width）</h2>
     <div class="row" style="flex-direction: column; align-items: stretch">
       <dv-divider>实线</dv-divider>
-      <dv-divider borderStyle="dashed">虚线 1px（断点不明显）</dv-divider>
-      <dv-divider borderStyle="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
-      <dv-divider borderStyle="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
+      <dv-divider border-style="dashed">虚线 1px（断点不明显）</dv-divider>
+      <dv-divider border-style="dashed" style="--dockv-divider-width: 3px">虚线 3px</dv-divider>
+      <dv-divider border-style="dotted" style="--dockv-divider-width: 4px">点线 4px</dv-divider>
     </div>
 
     <h2>Divider · 自定义颜色（color）</h2>
