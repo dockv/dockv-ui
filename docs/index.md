@@ -13,6 +13,22 @@ hero:
       link: /components
 ---
 
+<div class="home-badges" align="center">
+
+[![](https://github.com/dockv/dockv-ui/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/dockv/dockv-ui/actions/workflows/deploy.yml) [![](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/dockv/dockv-ui/blob/main/LICENSE) [![](https://img.shields.io/github/discussions/dockv/dockv-ui?label=Discussions&color=green&logo=github&logoColor=white)](https://github.com/dockv/dockv-ui/discussions) [![](https://img.shields.io/github/issues/dockv/dockv-ui?label=Issues&color=red&logo=github&logoColor=white)](https://github.com/dockv/dockv-ui/issues) [![](https://img.shields.io/badge/GitHub-dockv%2Fdockv--ui-181717?logo=github&logoColor=white)](https://github.com/dockv/dockv-ui)
+
+</div>
+
+::: important 开发阶段说明
+
+DockV UI 目前仍处于快速开发与验证迭代阶段，尚未发布正式 npm 包。
+
+组件 API、设计令牌或构建流程可能频繁发生破坏性变更，请勿在生产环境中依赖。
+
+如需提前体验，可从 [Releases](https://github.com/dockv/dockv-ui/releases) 下载构建包（`dockv-ui-<版本>.zip`，`preview` 为最新 main 预览构建），解压后得到 `dist` 目录，内含 ES Module、UMD 与 CSS 等产物，可按下方「构建产物」与 UMD 方式引入使用。
+
+:::
+
 ## 开始使用
 
 准备好开始使用 **DockV UI** 了吗？ 让我们快速的安装它吧！

@@ -133,3 +133,20 @@
 .avatar-img {
   margin: 0 !important;
 }
+
+/* 首页徽章保持单行排列，窄屏下也不换行 */
+.home-badges {
+  white-space: nowrap;
+}
+
+.home-badges a {
+  display: inline-block;
+  margin: 0 3px;
+  vertical-align: middle;
+}
+
+.home-badges img {
+  display: inline-block;
+  margin: 0;
+  vertical-align: middle;
+}
