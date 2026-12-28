@@ -166,7 +166,7 @@ export class NotificationCard extends LitElement {
   icon: string | false = "";
 
   /** 是否显示关闭按钮 */
-  @property({ type: Boolean })
+  @property({ type: Boolean, attribute: "show-close" })
   showClose = true;
 
   /** 是否显示进度条（duration 为 0 时由管理器降级为 false） */

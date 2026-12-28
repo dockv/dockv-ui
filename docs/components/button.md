@@ -188,26 +188,26 @@ title: Button 按钮
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
   <dv-button icon="material-symbols:home">首页</dv-button>
-  <dv-button icon="material-symbols:search" iconPosition="left">搜索</dv-button>
+  <dv-button icon="material-symbols:search" icon-position="left">搜索</dv-button>
   <dv-button icon="material-symbols:delete" type="danger">删除</dv-button>
 </div>
 
 ```html
 <dv-button icon="material-symbols:home">首页</dv-button>
-<dv-button icon="material-symbols:search" iconPosition="left">搜索</dv-button>
+<dv-button icon="material-symbols:search" icon-position="left">搜索</dv-button>
 <dv-button icon="material-symbols:delete" type="danger">删除</dv-button>
 ```
 
 - **靠右**
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button icon="material-symbols:arrow-forward" iconPosition="right">下一步</dv-button>
-  <dv-button icon="material-symbols:open-in-new" iconPosition="right" variant="outline">打开</dv-button>
+  <dv-button icon="material-symbols:arrow-forward" icon-position="right">下一步</dv-button>
+  <dv-button icon="material-symbols:open-in-new" icon-position="right" variant="outline">打开</dv-button>
 </div>
 
 ```html
-<dv-button icon="material-symbols:arrow-forward" iconPosition="right"> 下一步 </dv-button>
-<dv-button icon="material-symbols:open-in-new" iconPosition="right"> 打开 </dv-button>
+<dv-button icon="material-symbols:arrow-forward" icon-position="right"> 下一步 </dv-button>
+<dv-button icon="material-symbols:open-in-new" icon-position="right"> 打开 </dv-button>
 ```
 
 ### 纯图标按钮
@@ -235,7 +235,7 @@ title: Button 按钮
     <dv-icon icon="material-symbols:home"></dv-icon>
     直接使用图标组件
   </dv-button>
-  <dv-button iconPosition="right">
+  <dv-button icon-position="right">
     直接使用图标组件
     <dv-icon icon="material-symbols:home"></dv-icon>
   </dv-button>
@@ -249,7 +249,7 @@ title: Button 按钮
   <dv-icon icon="material-symbols:home"></dv-icon>
   直接使用图标组件
 </dv-button>
-<dv-button iconPosition="right">
+<dv-button icon-position="right">
   直接使用图标组件
   <dv-icon icon="material-symbols:home"></dv-icon>
 </dv-button>
@@ -323,20 +323,20 @@ title: Button 按钮
 <dv-button circle type="warning">?</dv-button>
 ```
 
-## 圆角（borderRadius）
+## 圆角（border-radius）
 
 使用 `borderRadius` 属性自定义圆角，支持任意 CSS 长度。
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button borderRadius="0">直角</dv-button>
-  <dv-button borderRadius="0.75rem">小圆角</dv-button>
-  <dv-button borderRadius="9999px">胶囊</dv-button>
+  <dv-button border-radius="0">直角</dv-button>
+  <dv-button border-radius="0.75rem">小圆角</dv-button>
+  <dv-button border-radius="9999px">胶囊</dv-button>
 </div>
 
 ```html
-<dv-button borderRadius="0">直角</dv-button>
-<dv-button borderRadius="0.75rem">小圆角</dv-button>
-<dv-button borderRadius="9999px">胶囊</dv-button>
+<dv-button border-radius="0">直角</dv-button>
+<dv-button border-radius="0.75rem">小圆角</dv-button>
+<dv-button border-radius="9999px">胶囊</dv-button>
 ```
 
 圆角优先级：`borderRadius`（显式指定） > `circle`（9999px） > 默认值。
@@ -354,21 +354,21 @@ title: Button 按钮
 | `--dockv-border-radius-full` | `9999px` | 全胶囊 / 正圆                                    |
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button borderRadius="var(--dockv-border-radius-sm)">小圆角</dv-button>
-  <dv-button borderRadius="var(--dockv-border-radius-md)">中圆角</dv-button>
-  <dv-button borderRadius="var(--dockv-border-radius-lg)">大圆角</dv-button>
-  <dv-button borderRadius="var(--dockv-border-radius-xl)">特大圆角</dv-button>
-  <dv-button borderRadius="var(--dockv-border-radius-sq)">直角</dv-button>
-  <dv-button borderRadius="var(--dockv-border-radius-full)">胶囊</dv-button>
+  <dv-button border-radius="var(--dockv-border-radius-sm)">小圆角</dv-button>
+  <dv-button border-radius="var(--dockv-border-radius-md)">中圆角</dv-button>
+  <dv-button border-radius="var(--dockv-border-radius-lg)">大圆角</dv-button>
+  <dv-button border-radius="var(--dockv-border-radius-xl)">特大圆角</dv-button>
+  <dv-button border-radius="var(--dockv-border-radius-sq)">直角</dv-button>
+  <dv-button border-radius="var(--dockv-border-radius-full)">胶囊</dv-button>
 </div>
 
 ```html
-<dv-button borderRadius="var(--dockv-border-radius-sm)">小圆角</dv-button>
-<dv-button borderRadius="var(--dockv-border-radius-md)">中圆角</dv-button>
-<dv-button borderRadius="var(--dockv-border-radius-lg)">大圆角</dv-button>
-<dv-button borderRadius="var(--dockv-border-radius-xl)">特大圆角</dv-button>
-<dv-button borderRadius="var(--dockv-border-radius-sq)">直角</dv-button>
-<dv-button borderRadius="var(--dockv-border-radius-full)">胶囊</dv-button>
+<dv-button border-radius="var(--dockv-border-radius-sm)">小圆角</dv-button>
+<dv-button border-radius="var(--dockv-border-radius-md)">中圆角</dv-button>
+<dv-button border-radius="var(--dockv-border-radius-lg)">大圆角</dv-button>
+<dv-button border-radius="var(--dockv-border-radius-xl)">特大圆角</dv-button>
+<dv-button border-radius="var(--dockv-border-radius-sq)">直角</dv-button>
+<dv-button border-radius="var(--dockv-border-radius-full)">胶囊</dv-button>
 ```
 
 > [!warning] 关于 `--dockv-border-radius-cl`
@@ -400,7 +400,7 @@ dv-button {
 
 > 为何要 `!important`：组件内部 `:host` 已把默认值定在宿主上，优先级是类级别（0,1,0），裸写 `dv-button`（元素级别 0,0,1）压不住，需 `!important` 或更高优先级的选择器。
 
-**优先级（细 → 粗）**：单按钮 `borderRadius="…"` 属性 > `circle`（9999px）> CSS 变量覆盖（路 A / 路 B）> 默认 `--dockv-border-radius-sm`。
+**优先级（细 → 粗）**：单按钮 `border-radius="…"` 属性 > `circle`（9999px）> CSS 变量覆盖（路 A / 路 B）> 默认 `--dockv-border-radius-sm`。
 
 ## 加载与禁用（loading / disabled）
 
@@ -510,21 +510,21 @@ function handleClick() {
 
 ### 属性
 
-| 属性         | 说明                             | 类型                                                                         | 默认值    |
-| ------------ | -------------------------------- | ---------------------------------------------------------------------------- | --------- |
-| type         | 按钮类型（语义色）               | `primary` \| `secondary` \| `tertiary` \| `success` \| `warning` \| `danger` | `primary` |
-| variant      | 按钮变体（视觉表现层）           | `solid` \| `light` \| `ghost` \| `outline` \| `soft` \| `neutral`            | `solid`   |
-| size         | 按钮尺寸                         | `xs` \| `sm` \| `md` \| `lg` \| `xl`                                         | `md`      |
-| color        | 自定义颜色，覆盖 `type` 默认色值 | `string`                                                                     | —         |
-| icon         | 图标名称，格式 `prefix:name`     | `string`                                                                     | —         |
-| iconPosition | 图标位置                         | `left` \| `right`                                                            | `left`    |
-| square       | 正方形按钮（宽 = 高）            | `boolean`                                                                    | `false`   |
-| circle       | 正圆按钮（隐含 square + 全圆角） | `boolean`                                                                    | `false`   |
-| borderRadius | 自定义圆角                       | `string`                                                                     | —         |
-| width        | 自定义按钮宽度                   | `string`                                                                     | —         |
-| disabled     | 是否禁用                         | `boolean`                                                                    | `false`   |
-| loading      | 加载中状态                       | `boolean`                                                                    | `false`   |
-| native-type  | 原生按钮的表单行为               | `button` \| `submit` \| `reset`                                              | `button`  |
+| 属性         | HTML 属性     | 说明                             | 类型                                                                         | 默认值    |
+| ------------ | ------------- | -------------------------------- | ---------------------------------------------------------------------------- | --------- |
+| type         | `type`        | 按钮类型（语义色）               | `primary` \| `secondary` \| `tertiary` \| `success` \| `warning` \| `danger` | `primary` |
+| variant      | `variant`     | 按钮变体（视觉表现层）           | `solid` \| `light` \| `ghost` \| `outline` \| `soft` \| `neutral`            | `solid`   |
+| size         | `size`        | 按钮尺寸                         | `xs` \| `sm` \| `md` \| `lg` \| `xl`                                         | `md`      |
+| color        | `color`       | 自定义颜色，覆盖 `type` 默认色值 | `string`                                                                     | —         |
+| icon         | `icon`        | 图标名称，格式 `prefix:name`     | `string`                                                                     | —         |
+| iconPosition | `icon-position` | 图标位置                       | `left` \| `right`                                                            | `left`    |
+| square       | `square`      | 正方形按钮（宽 = 高）            | `boolean`                                                                    | `false`   |
+| circle       | `circle`      | 正圆按钮（隐含 square + 全圆角） | `boolean`                                                                    | `false`   |
+| borderRadius | `border-radius` | 自定义圆角                     | `string`                                                                     | —         |
+| width        | `width`       | 自定义按钮宽度                   | `string`                                                                     | —         |
+| disabled     | `disabled`    | 是否禁用                         | `boolean`                                                                    | `false`   |
+| loading      | `loading`     | 加载中状态                       | `boolean`                                                                    | `false`   |
+| native-type  | `native-type` | 原生按钮的表单行为               | `button` \| `submit` \| `reset`                                              | `button`  |
 
 ### 事件
 

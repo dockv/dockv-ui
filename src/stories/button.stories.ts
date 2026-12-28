@@ -110,8 +110,8 @@ export const Default: Story = {
       size=${args.size}
       color=${args.color}
       icon=${args.icon}
-      iconPosition=${args.iconPosition}
-      borderRadius=${args.borderRadius}
+      icon-position=${args.iconPosition}
+      border-radius=${args.borderRadius}
       nativeType=${args.nativeType}
       ?square=${args.square}
       ?circle=${args.circle}
@@ -255,7 +255,7 @@ export const Icons: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
       <dv-button icon="material-symbols:home">首页</dv-button>
-      <dv-button icon="material-symbols:arrow-forward" iconPosition="right">下一步</dv-button>
+      <dv-button icon="material-symbols:arrow-forward" icon-position="right">下一步</dv-button>
       <dv-button icon="material-symbols:delete" type="danger">删除</dv-button>
       <dv-button icon="material-symbols:settings"></dv-button>
       <dv-button icon="material-symbols:add" variant="outline"></dv-button>
@@ -272,7 +272,7 @@ export const SlotIcon: Story = {
         <dv-icon icon="material-symbols:home"></dv-icon>
         直接使用图标组件
       </dv-button>
-      <dv-button iconPosition="right">
+      <dv-button icon-position="right">
         直接使用图标组件
         <dv-icon icon="material-symbols:home"></dv-icon>
       </dv-button>
@@ -325,12 +325,12 @@ export const SquareCircle: Story = {
 export const BorderRadius: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-      <dv-button borderRadius="0">直角</dv-button>
-      <dv-button borderRadius="0.75rem">小圆角</dv-button>
-      <dv-button borderRadius="9999px">胶囊</dv-button>
-      <dv-button borderRadius="var(--dockv-border-radius-sm)">sm</dv-button>
-      <dv-button borderRadius="var(--dockv-border-radius-xl)">xl</dv-button>
-      <dv-button borderRadius="var(--dockv-border-radius-full)">full</dv-button>
+      <dv-button border-radius="0">直角</dv-button>
+      <dv-button border-radius="0.75rem">小圆角</dv-button>
+      <dv-button border-radius="9999px">胶囊</dv-button>
+      <dv-button border-radius="var(--dockv-border-radius-sm)">sm</dv-button>
+      <dv-button border-radius="var(--dockv-border-radius-xl)">xl</dv-button>
+      <dv-button border-radius="var(--dockv-border-radius-full)">full</dv-button>
     </div>
   `,
 };

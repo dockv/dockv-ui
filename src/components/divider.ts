@@ -28,11 +28,11 @@ export class Divider extends LitElement {
    * 内容位置（left / center / right）
    * 仅横向且夹了内容时生效；竖向时被忽略
    */
-  @property({ type: String })
+  @property({ type: String, attribute: "content-position" })
   contentPosition: DividerContentPosition = "center";
 
   /** 线型（实线 / 虚线 / 点线） */
-  @property({ type: String })
+  @property({ type: String, attribute: "border-style" })
   borderStyle: DividerBorderStyle = "solid";
 
   /** 自定义颜色 */
