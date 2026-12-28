@@ -100,18 +100,18 @@ thumb-travel = track-width - track-height
 - 标签与轨道间距默认 `8px`（`--dockv-switch-gap`）。
 - 负 inset 会让滑块在视觉上超出轨道边界；如果父容器有 `overflow: hidden`，需要业务侧给开关留出外边距。
 
-#### 轮廓形态（capsule / round / sharp）
+#### 轮廓形态（shape）
 
-与 `<dv-tag>` / `<dv-button>` 一致，形状直接写成布尔属性：`capsule`、`round`、`sharp`，不使用 `shape="..."` 枚举。只改轨道和滑块的圆角，不改尺寸、颜色、inset 和交互。默认形态为 `capsule`。
+与 `<dv-tag>` / `<dv-button>` 一致，形状通过 `shape` 枚举属性表达：`capsule`、`round`、`sharp`，同一时间只能声明一个值。只改轨道和滑块的圆角，不改尺寸、颜色、inset 和交互。默认形态为 `capsule`。
 
-| 属性 | 轨道圆角 | 滑块圆角 | 视觉气质 | 适用场景 |
+| `shape` | 轨道圆角 | 滑块圆角 | 视觉气质 | 适用场景 |
 | --- | --- | --- | --- | --- |
-| 默认 / `capsule` | `var(--dockv-border-radius-full)` | `var(--dockv-border-radius-full)`（正圆） | 现代、轻快、移动端感 | 大多数表单、设置页 |
+| `capsule`（默认） | `var(--dockv-border-radius-full)` | `var(--dockv-border-radius-full)`（正圆） | 现代、轻快、移动端感 | 大多数表单、设置页 |
 | `round` | `var(--dockv-border-radius-md)`（6px） | `var(--dockv-border-radius-sm)`（3px） | 企业后台、设置面板、偏正式 | 后台系统、桌面端表单 |
 | `sharp` | `var(--dockv-border-radius-sq)`（0） | `var(--dockv-border-radius-sq)`（0） | 终端、工具、复古、硬朗 | 工具类界面、终端风格 |
 
 > [!NOTE]
-> 同时声明多个形状属性时，按 CSS 顺序 `sharp > capsule > round` 生效，与 Tag 的类顺序一致。“长方形”不是单独形态：胶囊本身就是“长方形 + 两端全圆角”；`round` 和 `sharp` 是长方形轨道的两种圆角处理。滑块是否为圆形也由同一套形状属性控制，不额外拆 `thumb-shape`。
+> “长方形”不是单独形态：胶囊本身就是“长方形 + 两端全圆角”；`round` 和 `sharp` 是长方形轨道的两种圆角处理。滑块是否为圆形也由同一个 `shape` 属性控制，不额外拆 `thumb-shape`。
 
 #### 状态外观
 
@@ -302,9 +302,7 @@ flowchart TD
 | `disabled` | `disabled` | `boolean` | `false` | 禁用交互，使用原生 `disabled` 语义 |
 | `loading` | `loading` | `boolean` | `false` | 加载中：禁止切换、显示加载指示、保留焦点 |
 | `size` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | 尺寸档位；非法值回退 `md` |
-| `capsule` | `capsule` | `boolean` | `false` | 胶囊形状（默认形态） |
-| `round` | `round` | `boolean` | `false` | 圆角矩形形状 |
-| `sharp` | `sharp` | `boolean` | `false` | 直角矩形形状 |
+| `shape` | `shape` | `"capsule" \| "round" \| "sharp"` | `"capsule"` | 形状预设；非法值回退 `capsule` |
 | `color` | `color` | `string` | `""` | 自定义强调色；为空或非法时回退主题 primary |
 | `name` | `name` | `string` | `""` | 表单字段名 |
 | `value` | `value` | `string` | `"on"` | 开启时提交的表单值；未开启时不提交 |
@@ -361,8 +359,8 @@ flowchart TD
 | `--dockv-switch-thumb-size` | `calc(track-height - inset * 2)` | 滑块直径 |
 | `--dockv-switch-thumb-travel` | `calc(track-width - track-height)` | 滑块行程 |
 | `--dockv-switch-thumb-stretch` | `1.15` | 按下未切换时滑块宽度拉伸比例（保持胶囊 / 圆角轮廓，不是 `scaleX`）；减弱动效下为 `1` |
-| `--dockv-switch-track-radius` | 由形状属性写入 | 轨道圆角；默认 / `capsule` 全圆角，`round` 6px，`sharp` 0 |
-| `--dockv-switch-thumb-radius` | 由形状属性写入 | 滑块圆角；默认 / `capsule` 全圆角，`round` 3px，`sharp` 0 |
+| `--dockv-switch-track-radius` | 由 `shape` 属性写入 | 轨道圆角；默认 / `capsule` 全圆角，`round` 6px，`sharp` 0 |
+| `--dockv-switch-thumb-radius` | 由 `shape` 属性写入 | 滑块圆角；默认 / `capsule` 全圆角，`round` 3px，`sharp` 0 |
 | `--dockv-switch-gap` | `8px` | 轨道与标签间距 |
 | `--dockv-switch-label-font-size` | `var(--dockv-font-size-md)` | 标签字号 |
 | `--dockv-switch-label-color` | `var(--dockv-color-text-0)` | 标签文字颜色 |

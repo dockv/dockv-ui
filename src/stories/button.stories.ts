@@ -45,15 +45,11 @@ const meta: Meta = {
       description: "图标位置",
       table: { defaultValue: { summary: "left" } },
     },
-    square: {
-      control: "boolean",
-      description: "正方形按钮（宽 = 高）",
-      table: { defaultValue: { summary: "false" } },
-    },
-    circle: {
-      control: "boolean",
-      description: "正圆按钮（隐含 square + 全圆角）",
-      table: { defaultValue: { summary: "false" } },
+    shape: {
+      control: { type: "select" },
+      options: ["", "square", "circle"],
+      description: "形状：空为常规按钮，square 正方形，circle 正圆",
+      table: { defaultValue: { summary: "\"\"" } },
     },
     borderRadius: {
       control: "text",
@@ -98,8 +94,7 @@ export const Default: Story = {
     iconPosition: "left",
     borderRadius: "",
     nativeType: "button",
-    square: false,
-    circle: false,
+    shape: "",
     disabled: false,
     loading: false,
   },
@@ -113,8 +108,7 @@ export const Default: Story = {
       icon-position=${args.iconPosition}
       border-radius=${args.borderRadius}
       nativeType=${args.nativeType}
-      ?square=${args.square}
-      ?circle=${args.circle}
+      shape=${args.shape || undefined}
       ?disabled=${args.disabled}
       ?loading=${args.loading}>
       按钮
@@ -283,18 +277,18 @@ export const SlotIcon: Story = {
   `,
 };
 
-/** square / circle：紧凑形状，图标优先，纯文字只显示首字符 */
+/** shape=square / circle：紧凑形状，图标优先，纯文字只显示首字符 */
 export const SquareCircle: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-      <dv-button icon="material-symbols:settings" square></dv-button>
-      <dv-button icon="material-symbols:close" circle></dv-button>
-      <dv-button circle>保存</dv-button>
-      <dv-button square>删</dv-button>
-      <dv-button circle type="danger" variant="outline" icon="material-symbols:delete"></dv-button>
-      <dv-button icon="logos:npm" square></dv-button>
-      <dv-button icon="logos:sqlite" circle></dv-button>
-      <dv-button square>
+      <dv-button icon="material-symbols:settings" shape="square"></dv-button>
+      <dv-button icon="material-symbols:close" shape="circle"></dv-button>
+      <dv-button shape="circle">保存</dv-button>
+      <dv-button shape="square">删</dv-button>
+      <dv-button shape="circle" type="danger" variant="outline" icon="material-symbols:delete"></dv-button>
+      <dv-button icon="logos:npm" shape="square"></dv-button>
+      <dv-button icon="logos:sqlite" shape="circle"></dv-button>
+      <dv-button shape="square">
         <dv-icon>
           <svg xmlns="http://www.w3.org/2000/svg" width="0.67em" height="1em" viewBox="0 0 256 384">
             <path d="M0 0h256v384H0z" fill="none" />
@@ -314,14 +308,14 @@ export const SquareCircle: Story = {
           </svg>
         </dv-icon>
       </dv-button>
-      <dv-button circle>
+      <dv-button shape="circle">
         <dv-icon src="https://picsum.photos/800"></dv-icon>
       </dv-button>
     </div>
   `,
 };
 
-/** 自定义圆角 borderRadius：任意 CSS 长度或全局圆角 token */
+/** 自定义圆角 border-radius：任意 CSS 长度或全局圆角 token */
 export const BorderRadius: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">

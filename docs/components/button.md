@@ -258,23 +258,23 @@ title: Button 按钮
 </dv-button>
 ```
 
-## 形状（square / circle）
+## 形状（shape）
 
-使用 `square` 得到正方形按钮，使用 `circle` 得到正圆按钮（隐含 `square` + 全圆角）。
+使用 `shape="square"` 得到正方形按钮，使用 `shape="circle"` 得到正圆按钮（隐含正方形 + 全圆角）。
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button icon="material-symbols:settings" square></dv-button>
-  <dv-button icon="material-symbols:close" circle></dv-button>
-  <dv-button circle type="danger" icon="material-symbols:delete"></dv-button>
+  <dv-button shape="square" icon="material-symbols:settings"></dv-button>
+  <dv-button shape="circle" icon="material-symbols:close"></dv-button>
+  <dv-button shape="circle" icon="material-symbols:delete" type="danger"></dv-button>
 </div>
 
 ```html
-<dv-button icon="material-symbols:settings" square></dv-button>
-<dv-button icon="material-symbols:close" circle></dv-button>
-<dv-button circle type="danger" icon="material-symbols:delete"></dv-button>
+<dv-button shape="square" icon="material-symbols:settings"></dv-button>
+<dv-button shape="circle" icon="material-symbols:close"></dv-button>
+<dv-button shape="circle" icon="material-symbols:delete" type="danger"></dv-button>
 ```
 
-> [!info] 内容判定优先级（square / circle）
+> [!info] 内容判定优先级（shape=square / shape=circle）
 > 紧凑形状下渲染内容按优先级取其一：
 >
 > 1. slot 中的 `<dv-icon>`（最高，覆盖属性 `icon`）
@@ -286,12 +286,12 @@ title: Button 按钮
 :::tip 长条 logo 的收敛机制
 放置宽高比悬殊的长条 logo（如 `logos:npm`、`logos:sqlite`）时，图标会自动等比缩放、收敛进按钮方形内并四周均匀留白，不会溢出按钮。
 
-`square` / `circle` 会同时限制图标区域的 `width` 与 `height`：图标区域边长 = 按钮高度 − 2 × `--dockv-button-icononly-pad`，使图标始终限制在按钮方形内；默认值足够常规尺寸图标留白，可根据需要覆盖。
+`shape="square"` / `shape="circle"` 会同时限制图标区域的 `width` 与 `height`：图标区域边长 = 按钮高度 − 2 × `--dockv-button-icononly-pad`，使图标始终限制在按钮方形内；默认值足够常规尺寸图标留白，可根据需要覆盖。
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button type="secondary" icon="logos:npm" square></dv-button>
-  <dv-button type="secondary" icon="logos:sqlite" circle></dv-button>
-  <dv-button type="secondary" square>
+  <dv-button type="secondary" icon="logos:npm" shape="square"></dv-button>
+  <dv-button type="secondary" icon="logos:sqlite" shape="circle"></dv-button>
+  <dv-button type="secondary" shape="square">
     <dv-icon>
 <svg xmlns="http://www.w3.org/2000/svg" width="0.67em" height="1em" viewBox="0 0 256 384">
 	<path d="M0 0h256v384H0z" fill="none" />
@@ -303,7 +303,7 @@ title: Button 按钮
 </svg>
     </dv-icon>
   </dv-button>
-  <dv-button type="secondary" circle>
+  <dv-button type="secondary" shape="circle">
     <dv-icon src="/logo.png"></dv-icon>
   </dv-button>
 </div>
@@ -312,20 +312,20 @@ title: Button 按钮
 纯文字在紧凑形状下只显示第一个字符：
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button circle>保存</dv-button>
-  <dv-button square>删</dv-button>
-  <dv-button circle type="warning">?</dv-button>
+  <dv-button shape="circle">保存</dv-button>
+  <dv-button shape="square">删</dv-button>
+  <dv-button shape="circle" type="warning">?</dv-button>
 </div>
 
 ```html
-<dv-button circle>保存</dv-button>
-<dv-button square>删</dv-button>
-<dv-button circle type="warning">?</dv-button>
+<dv-button shape="circle">保存</dv-button>
+<dv-button shape="square">删</dv-button>
+<dv-button shape="circle" type="warning">?</dv-button>
 ```
 
 ## 圆角（border-radius）
 
-使用 `borderRadius` 属性自定义圆角，支持任意 CSS 长度。
+使用 `border-radius` 属性自定义圆角，支持任意 CSS 长度。
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
   <dv-button border-radius="0">直角</dv-button>
@@ -339,7 +339,7 @@ title: Button 按钮
 <dv-button border-radius="9999px">胶囊</dv-button>
 ```
 
-圆角优先级：`borderRadius`（显式指定） > `circle`（9999px） > 默认值。
+圆角优先级：`border-radius`（显式指定） > `shape="circle"`（9999px） > 默认值。
 
 除直接写 CSS 长度外，也可引用全局圆角 token（定义于 `global/variable.scss`），统一风格、支持主题覆盖：
 
@@ -350,7 +350,7 @@ title: Button 按钮
 | `--dockv-border-radius-lg`   | `10px`   | 大圆角                                           |
 | `--dockv-border-radius-xl`   | `12px`   | 特大圆角                                         |
 | `--dockv-border-radius-sq`   | `0`      | 直角                                             |
-| `--dockv-border-radius-cl`   | `50%`    | 圆 / 半圆（宽高不等时是椭圆，正圆请用 `circle`） |
+| `--dockv-border-radius-cl`   | `50%`    | 圆 / 半圆（宽高不等时是椭圆，正圆请用 `shape="circle"`） |
 | `--dockv-border-radius-full` | `9999px` | 全胶囊 / 正圆                                    |
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
@@ -373,7 +373,7 @@ title: Button 按钮
 
 > [!warning] 关于 `--dockv-border-radius-cl`
 > 它的值是 `50%`，`border-radius` 的百分比按元素宽、高各自计算——宽高不等时得到的是**椭圆**，不是正圆。
-> 需要**正圆**按钮请使用 `circle` 属性（内部固定用 `9999px`，宽高相等即得正圆），而非该 token。
+> 需要**正圆**按钮请使用 `shape="circle"` 属性（内部固定用 `9999px`，宽高相等即得正圆），而非该 token。
 
 ### 批量修改圆角
 
@@ -400,7 +400,7 @@ dv-button {
 
 > 为何要 `!important`：组件内部 `:host` 已把默认值定在宿主上，优先级是类级别（0,1,0），裸写 `dv-button`（元素级别 0,0,1）压不住，需 `!important` 或更高优先级的选择器。
 
-**优先级（细 → 粗）**：单按钮 `border-radius="…"` 属性 > `circle`（9999px）> CSS 变量覆盖（路 A / 路 B）> 默认 `--dockv-border-radius-sm`。
+**优先级（细 → 粗）**：单按钮 `border-radius="…"` 属性 > `shape="circle"`（9999px）> CSS 变量覆盖（路 A / 路 B）> 默认 `--dockv-border-radius-sm`。
 
 ## 加载与禁用（loading / disabled）
 
@@ -518,8 +518,7 @@ function handleClick() {
 | color        | `color`       | 自定义颜色，覆盖 `type` 默认色值 | `string`                                                                     | —         |
 | icon         | `icon`        | 图标名称，格式 `prefix:name`     | `string`                                                                     | —         |
 | iconPosition | `icon-position` | 图标位置                       | `left` \| `right`                                                            | `left`    |
-| square       | `square`      | 正方形按钮（宽 = 高）            | `boolean`                                                                    | `false`   |
-| circle       | `circle`      | 正圆按钮（隐含 square + 全圆角） | `boolean`                                                                    | `false`   |
+| shape        | `shape`       | 形状：`square` 正方形（宽 = 高）\| `circle` 正圆（隐含正方形 + 全圆角） | `""` \| `"square"` \| `"circle"` | `""`（常规按钮） |
 | borderRadius | `border-radius` | 自定义圆角                     | `string`                                                                     | —         |
 | width        | `width`       | 自定义按钮宽度                   | `string`                                                                     | —         |
 | disabled     | `disabled`    | 是否禁用                         | `boolean`                                                                    | `false`   |

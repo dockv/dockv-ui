@@ -244,28 +244,28 @@ private _getInlineStyle(): string {
 }
 ```
 
-### 圆角与形状（capsule / round / sharp）
+### 圆角与形状（shape）
 
 标签默认采用标准微圆角（`var(--dockv-border-radius-sm)`，3px），与 `<dv-button>` 默认圆角完全一致。
 
-通过布尔属性可以快捷切换特殊形状（胶囊对应 `capsule`，圆角对应 `round`，直角对应 `sharp`）：
+通过 `shape` 属性选择特殊形状（胶囊对应 `capsule`，圆角对应 `round`，直角对应 `sharp`），同一时间只能声明一个值：
 
-| 属性 | 圆角取值 | 效果与使用场景 |
+| `shape` | 圆角取值 | 效果与使用场景 |
 | :--- | :--- | :--- |
-| *(默认)* / `round` | `var(--dockv-border-radius-sm)`（`3px`） | 默认圆角矩形，适合绝大多数常规业务界面 |
+| `round`（默认） | `var(--dockv-border-radius-sm)`（`3px`） | 默认圆角矩形，适合绝大多数常规业务界面 |
 | `capsule` | `var(--dockv-border-radius-full)`（`9999px`） | 胶囊形状（两端全圆），适合分类标记、状态徽标、筛选胶囊 |
 | `sharp` | `var(--dockv-border-radius-sq)`（`0`） | 锐利直角矩形，适合紧凑数据表格、代码风格界面 |
 
 ```html
 <!-- 默认圆角（round，3px） -->
 <dv-tag>默认标签</dv-tag>
-<dv-tag round>圆角标签</dv-tag>
+<dv-tag shape="round">圆角标签</dv-tag>
 
 <!-- 胶囊全圆角（capsule，9999px） -->
-<dv-tag capsule>胶囊标签</dv-tag>
+<dv-tag shape="capsule">胶囊标签</dv-tag>
 
 <!-- 直角（sharp，0） -->
-<dv-tag sharp>直角标签</dv-tag>
+<dv-tag shape="sharp">直角标签</dv-tag>
 ```
 
 如需特定数值圆角，直接在外部通过 CSS 变量覆盖：
@@ -476,9 +476,7 @@ dv-tag::part(close) {
 | `variant` | 视觉变体 | `solid` \| `light` \| `outline` \| `soft` \| `neutral` \| `ghost` | `light` |
 | `type` | 系统状态语义属性，消费全局功能状态色 Token (`--dockv-color-#{$type}`) | `success` \| `warning` \| `danger` | — |
 | `size` | 尺寸 | `sm` \| `md` \| `lg` \| `xl` | `md` |
-| `capsule` | 胶囊形状（两端全圆角 9999px） | `boolean` | `false` |
-| `round` | 标准圆角形状（默认 3px） | `boolean` | `false` |
-| `sharp` | 直角形状（无圆角 0px） | `boolean` | `false` |
+| `shape` | 形状：`round`（默认 3px）\| `capsule`（9999px）\| `sharp`（0px） | `round` \| `capsule` \| `sharp` | `round` |
 | `prefix-icon` | 前缀图标（Iconify 格式），内部传给前缀 `<dv-icon icon>`；同时配置 `prefix-image` 时由图片优先覆盖 | `string` | — |
 | `suffix-icon` | 后缀图标（Iconify 格式），内部传给后缀 `<dv-icon icon>`；同时配置 `suffix-image` 时由图片优先覆盖 | `string` | — |
 | `prefix-image` | 前缀图片 URL（单张），内部传给前缀 `<dv-icon src>`；同时配置时优先级高于 `prefix-icon` | `string` | — |
@@ -523,7 +521,7 @@ dv-tag::part(close) {
 
 | 变量 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `--dockv-tag-border-radius` | `var(--dockv-border-radius-sm)` | 默认微圆角（3px），开启 `capsule` 时为 9999px，开启 `sharp` 时为 0 |
+| `--dockv-tag-border-radius` | `var(--dockv-border-radius-sm)` | 默认微圆角（3px），`shape="capsule"` 时为 9999px，`shape="sharp"` 时为 0 |
 | `--dockv-tag-border-width` | `1px` | 物理描边宽度（全变体恒定生效，无边框变体以 `transparent` 透明占位） |
 | `--dockv-tag-icon-size` | `1em` | 图标高度 |
 | `--dockv-tag-image-size` | `calc(var(--dockv-tag-height) - var(--dockv-tag-border-width, 1px) * 2 - var(--dockv-tag-padding-block, 0px) * 2)` | `fit` 模式图片高度（标签高度减去描边与上下内边距） |

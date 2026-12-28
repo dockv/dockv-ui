@@ -34,20 +34,11 @@ const meta: Meta = {
       description: "标签尺寸预设",
       table: { defaultValue: { summary: "md" } },
     },
-    capsule: {
-      control: "boolean",
-      description: "胶囊形状（两端全圆角 9999px）",
-      table: { defaultValue: { summary: "false" } },
-    },
-    round: {
-      control: "boolean",
-      description: "圆角形状（与默认圆角等价，3px，仅作语义化显式声明）",
-      table: { defaultValue: { summary: "false" } },
-    },
-    sharp: {
-      control: "boolean",
-      description: "直角形状（无圆角）",
-      table: { defaultValue: { summary: "false" } },
+    shape: {
+      control: { type: "select" },
+      options: ["round", "capsule", "sharp"],
+      description: "形状预设（默认 round）",
+      table: { defaultValue: { summary: "round" } },
     },
     prefixIcon: {
       control: "text",
@@ -113,9 +104,7 @@ export const Default: Story = {
     variant: "light",
     type: "",
     size: "md",
-    capsule: false,
-    round: false,
-    sharp: false,
+    shape: "round",
     prefixIcon: "",
     suffixIcon: "",
     prefixImage: "",
@@ -137,9 +126,7 @@ export const Default: Story = {
       .suffixIcon=${args.suffixIcon}
       .prefixImage=${args.prefixImage}
       .suffixImage=${args.suffixImage}
-      ?capsule=${args.capsule}
-      ?round=${args.round}
-      ?sharp=${args.sharp}
+      shape=${args.shape}
       ?closable=${args.closable}
       ?checkable=${args.checkable}
       ?checked=${args.checked}
@@ -247,17 +234,17 @@ export const SmallSizeGlyphs: Story = {
   `,
 };
 
-/** 形状：默认微圆角 / 胶囊（capsule） / 圆角（round） / 直角（sharp） */
+/** 形状：round（默认） / capsule / sharp */
 export const Shapes: Story = {
   render: () => html`
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <dv-tag>默认标签</dv-tag>
-      <dv-tag capsule>胶囊标签</dv-tag>
-      <dv-tag round>圆角标签</dv-tag>
-      <dv-tag sharp>直角标签</dv-tag>
-      <dv-tag capsule color="blue">胶囊蓝</dv-tag>
-      <dv-tag round color="green">圆角绿</dv-tag>
-      <dv-tag sharp type="warning">直角警告</dv-tag>
+      <dv-tag shape="capsule">胶囊标签</dv-tag>
+      <dv-tag shape="round">圆角标签</dv-tag>
+      <dv-tag shape="sharp">直角标签</dv-tag>
+      <dv-tag shape="capsule" color="blue">胶囊蓝</dv-tag>
+      <dv-tag shape="round" color="green">圆角绿</dv-tag>
+      <dv-tag shape="sharp" type="warning">直角警告</dv-tag>
     </div>
   `,
 };
@@ -393,7 +380,7 @@ export const ImageRadius: Story = {
   render: () => html`
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <dv-tag prefix-image="https://picsum.photos/800" color="blue">默认圆角</dv-tag>
-      <dv-tag prefix-image="https://picsum.photos/800" capsule color="purple">
+      <dv-tag prefix-image="https://picsum.photos/800" shape="capsule" color="purple">
         胶囊 + 圆角图
       </dv-tag>
       <dv-tag

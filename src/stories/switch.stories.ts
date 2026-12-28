@@ -47,20 +47,11 @@ const meta: Meta = {
       description: "尺寸预设",
       table: { defaultValue: { summary: "md" } },
     },
-    capsule: {
-      control: "boolean",
-      description: "胶囊形状（默认形态）",
-      table: { defaultValue: { summary: "false" } },
-    },
-    round: {
-      control: "boolean",
-      description: "圆角矩形形状",
-      table: { defaultValue: { summary: "false" } },
-    },
-    sharp: {
-      control: "boolean",
-      description: "直角矩形形状",
-      table: { defaultValue: { summary: "false" } },
+    shape: {
+      control: { type: "select" },
+      options: ["capsule", "round", "sharp"],
+      description: "形状预设（默认 capsule）",
+      table: { defaultValue: { summary: "capsule" } },
     },
     color: {
       control: "color",
@@ -101,9 +92,7 @@ export const Default: Story = {
     disabled: false,
     loading: false,
     size: "md",
-    capsule: false,
-    round: false,
-    sharp: false,
+    shape: "capsule",
     color: "",
     name: "",
     value: "on",
@@ -116,9 +105,7 @@ export const Default: Story = {
       ?disabled=${args.disabled}
       ?loading=${args.loading}
       size=${args.size}
-      ?capsule=${args.capsule}
-      ?round=${args.round}
-      ?sharp=${args.sharp}
+      shape=${args.shape}
       color=${args.color}
       name=${args.name || undefined}
       value=${args.value}
@@ -185,9 +172,9 @@ export const Sizes: Story = {
 export const Shapes: Story = {
   render: () => html`
     <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center">
-      <dv-switch capsule checked>胶囊</dv-switch>
-      <dv-switch round checked>圆角矩形</dv-switch>
-      <dv-switch sharp checked>直角矩形</dv-switch>
+      <dv-switch shape="capsule" checked>胶囊</dv-switch>
+      <dv-switch shape="round" checked>圆角矩形</dv-switch>
+      <dv-switch shape="sharp" checked>直角矩形</dv-switch>
     </div>
   `,
 };

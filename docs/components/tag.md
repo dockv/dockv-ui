@@ -220,28 +220,28 @@ title: Tag 标签
 
 :::
 
-## 形状（capsule / round / sharp）
+## 形状（shape）
 
-标签默认采用标准微圆角（3px）；`capsule` 为胶囊形，`round` 为标准圆角，`sharp` 为直角：
+标签默认采用标准微圆角（3px）；通过 `shape` 属性选择 `round`、`capsule`、`sharp`：
 
-| 属性 | 圆角取值 | 效果与使用场景 |
+| `shape` | 圆角取值 | 效果与使用场景 |
 | --- | --- | --- |
-| *默认* / `round` | `var(--dockv-border-radius-sm)`（3px） | 默认圆角矩形，适合绝大多数常规业务界面 |
+| `round`（默认） | `var(--dockv-border-radius-sm)`（3px） | 默认圆角矩形，适合绝大多数常规业务界面 |
 | `capsule` | `var(--dockv-border-radius-full)`（9999px） | 胶囊形状（两端全圆），适合分类标记、状态徽标、筛选胶囊 |
 | `sharp` | `var(--dockv-border-radius-sq)`（0） | 锐利直角矩形，适合紧凑数据表格、代码风格界面 |
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
   <dv-tag size="xl" variant="solid">默认标签</dv-tag>
-  <dv-tag size="xl" variant="solid" capsule>胶囊标签</dv-tag>
-  <dv-tag size="xl" variant="solid" round>圆角标签</dv-tag>
-  <dv-tag size="xl" variant="solid" sharp>直角标签</dv-tag>
+  <dv-tag size="xl" variant="solid" shape="capsule">胶囊标签</dv-tag>
+  <dv-tag size="xl" variant="solid" shape="round">圆角标签</dv-tag>
+  <dv-tag size="xl" variant="solid" shape="sharp">直角标签</dv-tag>
 </div>
 
 ```html
 <dv-tag>默认标签</dv-tag>
-<dv-tag capsule>胶囊标签</dv-tag>
-<dv-tag round>圆角标签</dv-tag>
-<dv-tag sharp>直角标签</dv-tag>
+<dv-tag shape="capsule">胶囊标签</dv-tag>
+<dv-tag shape="round">圆角标签</dv-tag>
+<dv-tag shape="sharp">直角标签</dv-tag>
 ```
 
 ::: tip 自定义圆角
@@ -264,7 +264,7 @@ title: Tag 标签
 
 ### 尺寸 × 形状组合矩阵
 
-下表展示 **4 档尺寸 × 4 种形状（默认 / round / capsule / sharp）** 的全部 16 种组合。
+下表展示 **4 档尺寸 × 3 种形状（round / capsule / sharp）** 的全部 12 种组合。
 
 > 点击表格中的任意标签即可快速复制对应的标签代码：
 
@@ -567,9 +567,7 @@ function handleChange(e) {
 | variant | 视觉变体 | `solid` \| `light` \| `outline` \| `soft` \| `neutral` \| `ghost` | `light` |
 | type | 系统状态语义色，消费全局功能色 Token | `success` \| `warning` \| `danger` | — |
 | size | 尺寸 | `sm` \| `md` \| `lg` \| `xl` | `md` |
-| capsule | 胶囊形状（两端全圆角 9999px） | `boolean` | `false` |
-| round | 标准圆角形状（默认 3px） | `boolean` | `false` |
-| sharp | 直角形状（无圆角 0px） | `boolean` | `false` |
+| shape | 形状：`round`（默认 3px）\| `capsule`（9999px）\| `sharp`（0px） | `round` \| `capsule` \| `sharp` | `round` |
 | prefix-icon | 前缀图标（Iconify `prefix:name`） | `string` | — |
 | suffix-icon | 后缀图标（Iconify `prefix:name`） | `string` | — |
 | prefix-image | 前缀图片 URL（单张） | `string` | — |

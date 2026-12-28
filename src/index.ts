@@ -3,12 +3,19 @@ export { Icon } from "./components/icon.ts";
 
 // dv-button 按钮组件
 export { Button } from "./components/button.ts";
-export type { ButtonType, ButtonVariant, ButtonSize, NativeType } from "./components/button.ts";
+export type {
+  ButtonType,
+  ButtonVariant,
+  ButtonSize,
+  ButtonShape,
+  NativeType,
+} from "./components/button.ts";
 
 // dv-switch 开关组件
 export { Switch } from "./components/switch.ts";
 export type {
   SwitchSize,
+  SwitchShape,
   SwitchLabelPosition,
   SwitchChangeEventDetail,
 } from "./components/switch.ts";
@@ -27,6 +34,7 @@ export type {
   TagType,
   TagVariant,
   TagSize,
+  TagShape,
   TagColor,
   TagEventDetail,
   TagCloseEventDetail,
