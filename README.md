@@ -24,7 +24,9 @@
 > - 组件 API、设计令牌或构建流程会**频繁发生破坏性变更**，不做向后兼容承诺；
 > - 因此请勿在生产环境中依赖，建议等待趋于稳定的正式版本。
 >
-> 如需提前体验，可 `git clone` 后执行 `pnpm build` 编译出 JS 构建产物，再按文档引入使用。
+> 如需提前体验，可 `git clone` 后执行 `pnpm build` 编译出 JS 构建产物，再按文档引入使用；
+> 
+> 也可以直接从 [Releases](https://github.com/dockv/dockv-ui/releases) 下载构建包（`dockv-ui-<版本>.zip`，解压后得到 `dist` 目录，内含 ES Module、UMD 与 CSS 等产物）使用，其中 `preview` 为最新 main 预览构建。
 
 ## 特性
 
