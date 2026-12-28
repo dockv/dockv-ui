@@ -23,6 +23,10 @@ export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
 export const BUTTON_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 export type ButtonSize = (typeof BUTTON_SIZES)[number];
 
+/** 按钮形状预设 */
+export const BUTTON_SHAPES = ["square", "circle"] as const;
+export type ButtonShape = (typeof BUTTON_SHAPES)[number];
+
 /** 原生 button 的表单行为 type */
 export const NATIVE_TYPES = ["button", "submit", "reset"] as const;
 export type NativeType = (typeof NATIVE_TYPES)[number];
@@ -68,13 +72,9 @@ export class Button extends LitElement {
   @property({ type: String, attribute: "icon-position" })
   iconPosition: "left" | "right" = "left";
 
-  /** 正方形按钮（宽 = 高） */
-  @property({ type: Boolean, reflect: true })
-  square = false;
-
-  /** 正圆按钮（隐含 square + 全圆角） */
-  @property({ type: Boolean, reflect: true })
-  circle = false;
+  /** 形状：square 正方形（宽 = 高）/ circle 正圆（隐含 square + 全圆角）；空值表示常规按钮 */
+  @property({ type: String })
+  shape: ButtonShape | "" = "";
 
   /** 自定义圆角，覆盖默认圆角 */
   @property({ type: String, attribute: "border-radius" })
@@ -111,16 +111,16 @@ export class Button extends LitElement {
   @state()
   private _slotHasElement = false;
 
-  /** 内部状态：slot 的纯文本内容（用于 square / circle 首字符截断） */
+  /** 内部状态：slot 的纯文本内容（用于紧凑形状首字符截断） */
   @state()
   private _slotText = "";
 
   /** 组件样式（通过 Vite ?inline 编译为纯 CSS 字符串） */
   static styles = unsafeCSS(styles);
 
-  /** 是否紧凑形状（square / circle） */
+  /** 是否紧凑形状（shape 为 square / circle） */
   private get _compact(): boolean {
-    return this.square || this.circle;
+    return this.shape === "square" || this.shape === "circle";
   }
 
   /**
@@ -202,6 +202,7 @@ export class Button extends LitElement {
    */
   protected override render() {
     const style = this._getInlineStyle();
+    const shape = BUTTON_SHAPES.includes(this.shape as ButtonShape) ? this.shape : "";
     const compact = this._compact;
 
     // 属性图标（loading 时强制替换为 spinner）
@@ -212,7 +213,7 @@ export class Button extends LitElement {
         ></span>`
       : "";
 
-    // 紧凑形状（square / circle）下按内容优先级取一：
+    // 紧凑形状（shape=square / circle）下按内容优先级取一：
     //   slot 中的元素（如 <dv-icon>） > icon 属性 > 纯文字首字符
     let content;
     if (compact) {
@@ -247,8 +248,7 @@ export class Button extends LitElement {
       `dockv-button-${this.size}`,
       this._iconOnly ? "dockv-button-icononly" : "",
       this.loading ? "dockv-button-loading" : "",
-      this.square ? "dockv-button-square" : "",
-      this.circle ? "dockv-button-circle" : "",
+      shape ? `dockv-button-${shape}` : "",
     ]
       .filter(Boolean)
       .join(" ");

@@ -16,6 +16,10 @@ export type TagVariant = (typeof TAG_VARIANTS)[number];
 export const TAG_SIZES = ["sm", "md", "lg", "xl"] as const;
 export type TagSize = (typeof TAG_SIZES)[number];
 
+/** 标签形状预设 */
+export const TAG_SHAPES = ["round", "capsule", "sharp"] as const;
+export type TagShape = (typeof TAG_SHAPES)[number];
+
 /** 17 种内置预设色盘（非预设名当作自定义 CSS 颜色处理） */
 export const TAG_COLORS = [
   "grey",
@@ -93,17 +97,9 @@ export class Tag extends LitElement {
   @property({ type: String })
   size: TagSize = "md";
 
-  /** 胶囊形状（两端全圆角 9999px） */
-  @property({ type: Boolean, reflect: true })
-  capsule = false;
-
-  /** 圆角形状（标准微圆角 3px，默认即为此形态） */
-  @property({ type: Boolean, reflect: true })
-  round = false;
-
-  /** 直角形状（无圆角 0px） */
-  @property({ type: Boolean, reflect: true })
-  sharp = false;
+  /** 形状：圆角（默认）/ 胶囊 / 直角 */
+  @property({ type: String })
+  shape: TagShape = "round";
 
   /** 前缀图标（Iconify prefix:name），交给前缀 <dv-icon icon> */
   @property({ type: String, attribute: "prefix-icon" })
@@ -277,6 +273,7 @@ export class Tag extends LitElement {
    */
   protected override render() {
     const style = this._getInlineStyle();
+    const shape = TAG_SHAPES.includes(this.shape as TagShape) ? this.shape : "round";
     const checkable = this._isCheckableMode;
     const closable = this.closable && !checkable;
     const isPresetColor = TAG_COLORS.includes(this.color as TagColor);
@@ -350,9 +347,8 @@ export class Tag extends LitElement {
       effectiveType ? `dockv-tag-type-${effectiveType}` : "",
       effectivePresetColor ? `dockv-tag-color-${effectivePresetColor}` : "",
       isDefaultTag ? "dockv-tag-default-color" : "",
-      this.capsule ? "dockv-tag-capsule" : "",
-      this.round ? "dockv-tag-round" : "",
-      this.sharp ? "dockv-tag-sharp" : "",
+      /* 默认 round 由 :host 变量提供；不挂类可避免覆盖外部 --dockv-tag-border-radius */
+      shape !== "round" ? `dockv-tag-${shape}` : "",
       this.checked ? "dockv-tag-checked" : "",
       this.disabled ? "dockv-tag-disabled" : "",
       this.selectable ? "dockv-tag-selectable" : "",

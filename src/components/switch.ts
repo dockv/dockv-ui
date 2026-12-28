@@ -8,6 +8,10 @@ import styles from "../styles/components/switch.scss?inline";
 export const SWITCH_SIZES = ["sm", "md", "lg"] as const;
 export type SwitchSize = (typeof SWITCH_SIZES)[number];
 
+/** 开关形状预设 */
+export const SWITCH_SHAPES = ["capsule", "round", "sharp"] as const;
+export type SwitchShape = (typeof SWITCH_SHAPES)[number];
+
 /** 标签相对开关的位置（start 在阅读方向前，end 在后） */
 export type SwitchLabelPosition = "start" | "end";
 
@@ -98,17 +102,9 @@ export class Switch extends LitElement {
   @property({ type: String, reflect: true })
   size: SwitchSize = "md";
 
-  /** 胶囊形状（两端全圆角，默认即为此形态） */
-  @property({ type: Boolean, reflect: true })
-  capsule = false;
-
-  /** 标准圆角形状（圆角矩形轨道 + 圆角方块滑块） */
-  @property({ type: Boolean, reflect: true })
-  round = false;
-
-  /** 直角形状（无圆角 0px） */
-  @property({ type: Boolean, reflect: true })
-  sharp = false;
+  /** 形状：胶囊（默认）/ 圆角矩形 / 直角矩形 */
+  @property({ type: String })
+  shape: SwitchShape = "capsule";
 
   /**
    * 开启态强调色，支持任意合法 CSS 颜色
@@ -413,14 +409,14 @@ export class Switch extends LitElement {
     const effectiveDisabled = this._effectiveDisabled;
 
     const size = SWITCH_SIZES.includes(this.size as SwitchSize) ? this.size : "md";
+    const shape = SWITCH_SHAPES.includes(this.shape as SwitchShape) ? this.shape : "capsule";
     const labelPosition = this.labelPosition === "start" ? "start" : "end";
 
     const classes = [
       "dockv-switch",
       `dockv-switch-${size}`,
-      this.round ? "dockv-switch-round" : "",
-      this.capsule ? "dockv-switch-capsule" : "",
-      this.sharp ? "dockv-switch-sharp" : "",
+      /* 默认 capsule 由 :host 变量提供；不挂类可避免覆盖外部轨道/滑块圆角变量 */
+      shape !== "capsule" ? `dockv-switch-${shape}` : "",
       `dockv-switch-label-${labelPosition}`,
       this._hasLabel ? "dockv-switch-has-label" : "",
       this.loading && !effectiveDisabled ? "dockv-switch-loading" : "",

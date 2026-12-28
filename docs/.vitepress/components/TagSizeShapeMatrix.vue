@@ -4,7 +4,7 @@
       <thead>
         <tr>
           <th>size \ shape</th>
-          <th v-for="s in shapes" :key="s.prop">
+          <th v-for="s in shapes" :key="s.value">
             <code>{{ s.label }}</code>
           </th>
         </tr>
@@ -17,21 +17,21 @@
           </td>
           <td
             v-for="s in shapes"
-            :key="s.prop"
+            :key="s.value"
             class="tag-matrix-cell"
             title="点击复制标签代码"
-            @click="handleCopy(sz.name, s.prop)"
+            @click="handleCopy(sz.name, s.value)"
           >
             <div class="tag-matrix-cell__inner">
               <dv-tag
                 :size="sz.name"
-                :[s.prop]="s.prop ? true : undefined"
+                :shape="s.value"
                 color="blue"
               >
                 {{ sz.name }} · {{ s.title }}
               </dv-tag>
               <transition name="fade">
-                <span v-if="copiedKey === `${sz.name}-${s.prop}`" class="tag-matrix-copied">已复制</span>
+                <span v-if="copiedKey === `${sz.name}-${s.value}`" class="tag-matrix-copied">已复制</span>
               </transition>
             </div>
           </td>
@@ -52,20 +52,19 @@ const sizes = [
 ] as const;
 
 const shapes = [
-  { label: "round", title: "圆角", prop: "round" },
-  { label: "capsule", title: "胶囊", prop: "capsule" },
-  { label: "sharp", title: "直角", prop: "sharp" },
+  { label: "round", title: "圆角", value: "round" },
+  { label: "capsule", title: "胶囊", value: "capsule" },
+  { label: "sharp", title: "直角", value: "sharp" },
 ] as const;
 
 const copiedKey = ref<string>("");
 let timer: ReturnType<typeof setTimeout> | null = null;
 
-const handleCopy = async (size: string, shapeProp: string) => {
-  const shapeAttr = shapeProp ? ` ${shapeProp}` : "";
-  const code = `<dv-tag size="${size}"${shapeAttr}></dv-tag>`;
+const handleCopy = async (size: string, shape: string) => {
+  const code = `<dv-tag size="${size}" shape="${shape}"></dv-tag>`;
   try {
     await navigator.clipboard.writeText(code);
-    copiedKey.value = `${size}-${shapeProp}`;
+    copiedKey.value = `${size}-${shape}`;
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => {
       copiedKey.value = "";

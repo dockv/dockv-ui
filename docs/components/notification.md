@@ -251,7 +251,7 @@ Notification.info({
 默认按 `type` 自动匹配图标；可用 `icon` 属性指定 Iconify 图标（`prefix:name`）覆盖。要隐藏图标，**显式传 `false`**（传空字符串时：有 `type` 用 type 默认图标，无 `type` 则不显示图标）。
 
 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
-  <dv-button type="tertiary" variant="soft" icon="svg-spinners:bars-scale-fade" square @dv-click="Notification.open({ title: '自定义图标', content: 'icon 属性覆盖默认图标', icon: 'svg-spinners:bars-scale-fade', variant: 'soft' })"></dv-button>
+  <dv-button type="tertiary" variant="soft" icon="svg-spinners:bars-scale-fade" shape="square" @dv-click="Notification.open({ title: '自定义图标', content: 'icon 属性覆盖默认图标', icon: 'svg-spinners:bars-scale-fade', variant: 'soft' })"></dv-button>
   <dv-button type="danger" variant="neutral" icon="logos:npm" @dv-click="Notification.error({ title: '自定义图标', content: 'icon 属性覆盖默认图标', icon: 'logos:npm' })"></dv-button>
   <dv-button type="success" variant="neutral" icon="material-symbols:rocket-launch" @dv-click="Notification.success({ title: '自定义图标', content: 'icon 属性覆盖默认图标', icon: 'material-symbols:rocket-launch' })">自定义图标</dv-button>
   <dv-button variant="neutral" @dv-click="Notification.info({ title: '隐藏图标', content: 'icon: false', icon: false })">隐藏图标</dv-button>

@@ -20,7 +20,7 @@ title: Switch 开关
 <dv-switch checked>默认开启</dv-switch>
 ```
 
-## 标签与位置
+## 标签与位置（slot / label-position）
 
 默认插槽用于放置开关旁的说明文字，点击文字也能切换。标签默认在开关后面（`end`）：开关固定在组件左边界，标签变长只向右延伸。需要设置行“标签在左、开关在右”时，使用 `label-position="start"`。
 
@@ -98,25 +98,25 @@ const enabled = ref(false);
 | `md` | 44 × 24px | 20px | 20px |
 | `lg` | 52 × 28px | 24px | 24px |
 
-## 形状（capsule / round / sharp）
+## 形状（shape）
 
-形状属性：`capsule`、`round`、`sharp`。默认形态为 `capsule`。
+形状通过 `shape` 属性设置：`capsule`、`round`、`sharp`，默认形态为 `capsule`。
 
 <div style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
-  <dv-switch capsule checked>胶囊</dv-switch>
-  <dv-switch round checked>圆角矩形</dv-switch>
-  <dv-switch sharp checked>直角矩形</dv-switch>
+  <dv-switch shape="capsule" checked>胶囊</dv-switch>
+  <dv-switch shape="round" checked>圆角矩形</dv-switch>
+  <dv-switch shape="sharp" checked>直角矩形</dv-switch>
 </div>
 
 ```html
-<dv-switch capsule checked>胶囊</dv-switch>
-<dv-switch round checked>圆角矩形</dv-switch>
-<dv-switch sharp checked>直角矩形</dv-switch>
+<dv-switch shape="capsule" checked>胶囊</dv-switch>
+<dv-switch shape="round" checked>圆角矩形</dv-switch>
+<dv-switch shape="sharp" checked>直角矩形</dv-switch>
 ```
 
-| 属性 | 轨道 / 滑块 |
+| `shape` | 轨道 / 滑块 |
 | --- | --- |
-| 默认 / `capsule` | 两端全圆角 + 正圆 |
+| `capsule`（默认） | 两端全圆角 + 正圆 |
 | `round` | 圆角矩形 + 圆角方块 |
 | `sharp` | 直角矩形 + 直角方块 |
 
@@ -140,7 +140,7 @@ const enabled = ref(false);
 
 > [!CAUTION] 颜色为非法 CSS 值时，组件会输出 `console.error` 并回退默认 primary。
 
-## 禁用与加载
+## 禁用与加载（disabled / loading）
 
 `disabled` 使用原生禁用语义，不进入 Tab 顺序；`loading` 保留焦点、禁止切换，并在滑块内显示加载指示。加载指示颜色跟随滑槽：关闭时为灰色，开启时为强调色。
 
@@ -162,7 +162,7 @@ const enabled = ref(false);
 
 ## iOS / MUI 风格配方
 
-开关比例由 `--dockv-switch-thumb-inset` 控制：正数让滑块内嵌在轨道里，负数让滑块溢出轨道。两者都是 `capsule`，不需要额外组件。
+开关比例由 `--dockv-switch-thumb-inset` 控制：正数让滑块内嵌在轨道里，负数让滑块溢出轨道。两者都是 `shape="capsule"`，不需要额外组件。
 
 <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center; padding: 8px 4px">
   <dv-switch
@@ -286,9 +286,7 @@ sw.addEventListener("dv-change", (e) => {
 | `disabled` | `disabled` | `boolean` | `false` | 禁用交互 |
 | `loading` | `loading` | `boolean` | `false` | 加载中：禁止切换并显示加载指示 |
 | `size` | `size` | `"sm" \| "md" \| "lg"` | `"md"` | 尺寸预设 |
-| `capsule` | `capsule` | `boolean` | `false` | 胶囊形状（默认形态） |
-| `round` | `round` | `boolean` | `false` | 圆角矩形形状 |
-| `sharp` | `sharp` | `boolean` | `false` | 直角矩形形状 |
+| `shape` | `shape` | `"capsule" \| "round" \| "sharp"` | `"capsule"` | 形状预设；非法值回退 `capsule` |
 | `color` | `color` | `string` | `""` | 开启态强调色 |
 | `name` | `name` | `string` | `""` | 表单字段名 |
 | `value` | `value` | `string` | `"on"` | 开启时提交的表单值 |

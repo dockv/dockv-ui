@@ -24,7 +24,7 @@
 <Card title="Switch | 开关" link="/components/switch">
   <div style="display: flex; gap: var(--dockv-spacing-sm); flex-wrap: wrap; align-items: center;">
     <dv-switch size="sm" checked color="#34C759">开启</dv-switch>
-    <dv-switch size="sm" round>关闭</dv-switch>
+    <dv-switch size="sm" shape="round">关闭</dv-switch>
   </div>
 </Card>
 
@@ -38,7 +38,7 @@
 <Card title="Tag | 标签" link="/components/tag">
   <div style="display: flex; gap: var(--dockv-spacing-sm); flex-wrap: wrap;">
     <dv-tag prefix-icon="material-symbols:tag">标签</dv-tag>
-    <dv-tag round variant="soft" color="#39C5BB" suffix-icon="material-symbols:check-circle">成功</dv-tag>
+    <dv-tag shape="round" variant="soft" color="#39C5BB" suffix-icon="material-symbols:check-circle">成功</dv-tag>
     <dv-tag variant="solid" color="pink">分类</dv-tag>
   </div>
 </Card>

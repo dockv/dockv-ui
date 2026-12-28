@@ -322,7 +322,7 @@ export class NotificationCard extends LitElement {
             type="tertiary"
             variant="ghost"
             size="xs"
-            square
+            shape="square"
             icon="material-symbols:close"
             aria-label=${closeLabel}
             title=${closeLabel}

@@ -81,10 +81,10 @@ color-mix(… 40%, transparent) → focus outline
 
 **纯图标判定**：`slot` 内容留空（仅设置 `icon` 属性），或 `slot` 内只包含 `<dv-icon>`，即为纯图标按钮。图标自身形状决定按钮宽度（长方形图标自然撑开，正方形图标自动为正方形）。
 
-**`square`**：强制标准正方形尺寸（宽 = 高），防止特殊尺寸图标破坏按钮形状。
+**`shape="square"`**：强制标准正方形尺寸（宽 = 高），防止特殊尺寸图标破坏按钮形状。
 
 ```html
-<dv-button icon="logos:sqlite" square></dv-button>
+<dv-button icon="logos:sqlite" shape="square"></dv-button>
 ```
 
 ### 加载状态
@@ -154,37 +154,37 @@ disabled 优先级高于 loading，两者同时为 true 时显示为禁用态。
 
 通过 CSS 变量 `--dockv-button-{size}-height` 和 `--dockv-button-padding-left/right` 控制，支持外部覆盖。
 
-### 形状与圆角（square / circle / borderRadius）
+### 形状与圆角（shape / border-radius）
 
-**`square`**：强制宽 = 高（正方形），防止特殊尺寸图标破坏按钮形状。不处理圆角。
+**`shape="square"`**：强制宽 = 高（正方形），防止特殊尺寸图标破坏按钮形状。不处理圆角。
 
-**`circle`**：正圆按钮，隐含 `square`（宽 = 高）+ 全圆角，一个属性即可。
+**`shape="circle"`**：正圆按钮，隐含正方形（宽 = 高）+ 全圆角，一个属性即可。
 
-> [!note] 内容判定优先级（square / circle）
-> `square` / `circle` 是紧凑形状，用于图标或单个字符。渲染内容按优先级取其一：
+> [!note] 内容判定优先级（shape=square / shape=circle）
+> `shape="square"` / `shape="circle"` 是紧凑形状，用于图标或单个字符。渲染内容按优先级取其一：
 >
 > 1. slot 中的 `<dv-icon>`（最高，覆盖属性 `icon`）
 > 2. `icon` 属性（此时 slot 文字被忽略）
-> 3. 纯文字：只渲染第一个字符（如 `<dv-button circle>保存</dv-button>` 显示为「保」）
+> 3. 纯文字：只渲染第一个字符（如 `<dv-button shape="circle">保存</dv-button>` 显示为「保」）
 >
 > 有图标（无论属性还是 slot）时只渲染图标，不渲染文字；slot 图标优先级高于属性图标。实现上需在 `slotchange` 时判定 slot 内容类型（图标 / 文字 / 空）。
 
 > [!warning] 长条 logo 在紧凑形状内的适配
-> `dv-icon` 内部 svg 采用「高度撑满 + 宽度按 `width: auto` 比例放飞」（见 `icon.scss`），常规方形图标天然适配 `square` / `circle`；但宽高比悬殊的长条 logo（如 `logos:nvidia`、`logos:amd`）仅靠高度撑满会让宽度冲出按钮。
+> `dv-icon` 内部 svg 采用「高度撑满 + 宽度按 `width: auto` 比例放飞」（见 `icon.scss`），常规方形图标天然适配 `shape="square"` / `shape="circle"`；但宽高比悬殊的长条 logo（如 `logos:nvidia`、`logos:amd`）仅靠高度撑满会让宽度冲出按钮。
 >
 > 因此 `.dockv-button-square .dockv-button-icon`、`.dockv-button-circle .dockv-button-icon` 需同时约束 `max-width` / `max-height`，图标区域边长 = `--dockv-button-height - --dockv-button-icononly-pad * 2`，将图标等比缩放进方形内并四周均匀留白。该值做成变量便于外部按需调整留白量。
 
 ```html
-<dv-button icon="material-symbols:close" circle></dv-button>
+<dv-button icon="material-symbols:close" shape="circle"></dv-button>
 ```
 
 > [!warning] 圆角取值用确定数值，不用 `50%`
-> `border-radius` 的百分比按元素**宽、高各自计算**：宽高不等时 `50%` 得到的是椭圆，不是正圆。改用大数值（如 `9999px`）时，浏览器会将其**钳制为短边的一半**——正方形得到正圆，非正方形至少是胶囊，绝不会出现椭圆。因此 `circle` 内部固定使用 `border-radius: 9999px`，而非 `50%`。
+> `border-radius` 的百分比按元素**宽、高各自计算**：宽高不等时 `50%` 得到的是椭圆，不是正圆。改用大数值（如 `9999px`）时，浏览器会将其**钳制为短边的一半**——正方形得到正圆，非正方形至少是胶囊，绝不会出现椭圆。因此 `shape="circle"` 内部固定使用 `border-radius: 9999px`，而非 `50%`。
 
-**`borderRadius`**：自定义任意圆角（CSS 长度），覆盖默认圆角。
+**`border-radius`**：自定义任意圆角（CSS 长度），覆盖默认圆角。
 
 ```html
-<dv-button borderRadius="0">直角</dv-button> <dv-button borderRadius="9999px">胶囊</dv-button>
+<dv-button border-radius="0">直角</dv-button> <dv-button border-radius="9999px">胶囊</dv-button>
 ```
 
-圆角优先级：`borderRadius`（显式指定） > `circle`（9999px） > 默认 `--dockv-button-border-radius`。
+圆角优先级：`border-radius`（显式指定） > `shape="circle"`（9999px） > 默认 `--dockv-button-border-radius`。

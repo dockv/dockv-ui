@@ -138,7 +138,7 @@
 .dockv-button.dockv-button-circle {
   aspect-ratio: 1;
   padding-inline: 0;
-  border-radius: 9999px; // 大数值会被钳制为短边一半，正方形得正圆；不用 50%（宽高不等时是椭圆）
+  --dockv-button-border-radius: 9999px; // 大数值会被钳制为短边一半，正方形得正圆；不用 50%（宽高不等时是椭圆）
 }
 
 // 紧凑形状（square / circle）下约束图标不越界：
