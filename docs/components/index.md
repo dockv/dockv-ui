@@ -21,6 +21,13 @@
   </div>
 </Card>
 
+<Card title="Switch | 开关" link="/components/switch">
+  <div style="display: flex; gap: var(--dockv-spacing-sm); flex-wrap: wrap; align-items: center;">
+    <dv-switch size="sm" checked color="#34C759">开启</dv-switch>
+    <dv-switch size="sm" round>关闭</dv-switch>
+  </div>
+</Card>
+
 <Card title="Divider | 分割线" link="/components/divider">
   <dv-divider color="#666666" style="--dockv-divider-width: 2px;">
     <dv-icon icon="material-symbols:safety-divider-rounded"></dv-icon>
@@ -37,7 +44,7 @@
 </Card>
 
 <Card title="Notification | 通知" link="/components/notification">
-  <div style="transform: scale(0.6); transform-origin: center; width: 320px; margin: 0 auto;">
+  <div style="transform: scale(0.5); transform-origin: center; width: 320px; margin: 0 auto;">
     <dv-notification type="info" title="新消息" content="你有 3 条未读通知"></dv-notification>
   </div>
 </Card>

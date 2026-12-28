@@ -1,0 +1,373 @@
+@use '../../styles/global/global.scss' as *;
+
+:host {
+  /* 尺寸预设 */
+  --dockv-switch-sm-height: 20px;
+  --dockv-switch-sm-width: 36px;
+
+  --dockv-switch-md-height: 24px;
+  --dockv-switch-md-width: 44px;
+
+  --dockv-switch-lg-height: 28px;
+  --dockv-switch-lg-width: 52px;
+
+  /* 默认尺寸（md）与标签字号，供 .dockv-switch 读取；尺寸类再逐档覆盖 */
+  --dockv-switch-size-height: var(--dockv-switch-md-height);
+  --dockv-switch-size-width: var(--dockv-switch-md-width);
+  --dockv-switch-size-font-size: var(--dockv-font-size-md);
+
+  --dockv-switch-color: var(--dockv-color-primary);
+
+  /* 滑块 */
+  --dockv-switch-thumb-bg: var(--dockv-color-white);
+  --dockv-switch-thumb-inset: 4px; /* 滑块和轨道的间距 */
+  --dockv-switch-thumb-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.24), 0 0 1px hsla(0, 0%, 0%, 0.16);
+  --dockv-switch-thumb-size: calc(
+    var(--dockv-switch-track-height, var(--dockv-switch-size-height))
+     - var(--dockv-switch-thumb-inset) * 2
+  ); /* 先从轨道高度（若外部定义则优先）或从开关默认高度取值 - 2倍内间距 */
+  --dockv-switch-thumb-radius: var(--dockv-border-radius-full);
+  --dockv-switch-thumb-stretch: 1.15; /* 按下未切换时滑块横向拉伸比例 */
+  --dockv-switch-thumb-stretch-extra: calc(
+    var(--dockv-switch-thumb-size) * (var(--dockv-switch-thumb-stretch) - 1)
+  ); /* 按下拉伸通过增加滑块宽度实现，保持圆形/胶囊轮廓，不用 scaleX 压扁成椭圆 */
+
+  /* 轨道（必须是不透明控件） */
+  --dockv-switch-track-off-bg: hsl(var(--dockv-grey-1));
+  --dockv-switch-track-off-bg-hover: hsl(var(--dockv-grey-2));
+  --dockv-switch-track-on-bg: var(--dockv-switch-color);
+  --dockv-switch-track-on-bg-hover: color-mix(in srgb, var(--dockv-switch-color) 88%, #000);
+  --dockv-switch-track-on-bg-active: color-mix(in srgb, var(--dockv-switch-color) 78%, #000);
+  --dockv-switch-track-off-ring: hsl(var(--dockv-grey-2));
+  --dockv-switch-track-radius: var(--dockv-border-radius-full);
+
+  /* 加载态 spinner */
+  --dockv-switch-spinner-color: var(--dockv-switch-track-off-bg);
+  --dockv-switch-loading-spinner-size: 72%;
+
+  /* 禁用态 */
+  --dockv-switch-disabled-track-bg: hsl(var(--dockv-grey-1));
+  --dockv-switch-disabled-on-bg: color-mix(
+    in srgb,
+    var(--dockv-switch-color) 35%,
+    var(--dockv-color-bg-1)
+  );
+  --dockv-switch-disabled-thumb-bg: color-mix(
+    in srgb,
+    var(--dockv-color-white) 70%,
+    var(--dockv-color-bg-1)
+  );
+
+  --dockv-switch-focus-color: var(--dockv-switch-color);
+  --dockv-switch-focus-offset: calc(2px - min(0px, var(--dockv-switch-thumb-inset)));
+
+  /* 滑块移动距离计算 */
+  --dockv-switch-thumb-travel: calc(
+    var(--dockv-switch-track-width, var(--dockv-switch-size-width))
+     - var(--dockv-switch-track-height, var(--dockv-switch-size-height))
+  );
+  --dockv-switch-thumb-travel-stretched: calc(
+    var(--dockv-switch-thumb-travel) - var(--dockv-switch-thumb-stretch-extra)
+  );
+
+  /* 过渡动画 */
+  --dockv-switch-transition-duration: 250ms;
+  --dockv-switch-transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* 标签 */
+  --dockv-switch-gap: 8px; /* 标签与开关间距 */
+  --dockv-switch-label-color: var(--dockv-color-text-0);
+  --dockv-switch-label-font-size: var(--dockv-switch-size-font-size);
+
+  display: inline-flex;
+  vertical-align: middle;
+  box-sizing: border-box;
+  max-width: 100%;
+  /* 负 inset 时滑块需要溢出轨道，宿主不裁剪 */
+  overflow: visible;
+}
+
+/* 加载指示颜色默认跟随当前轨道；宿主内联 style 可覆盖 */
+:host([checked]) {
+  --dockv-switch-spinner-color: var(--dockv-switch-track-on-bg);
+}
+
+:host(:hover:not([disabled])) {
+  --dockv-switch-spinner-color: var(--dockv-switch-track-off-bg-hover);
+}
+
+:host([checked]:hover:not([disabled])) {
+  --dockv-switch-spinner-color: var(--dockv-switch-track-on-bg-hover);
+}
+
+:host([checked]:active:not([disabled])) {
+  --dockv-switch-spinner-color: var(--dockv-switch-track-on-bg-active);
+}
+
+.dockv-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dockv-switch-gap);
+  min-height: var(--dockv-switch-size-height);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+
+  font-family: inherit;
+  font-size: var(--dockv-switch-label-font-size);
+  color: var(--dockv-switch-label-color);
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 尺寸档位必须在 :host 上覆盖，派生变量才能在宿主上按当前档位重新计算 */
+:host([size='sm']) {
+  --dockv-switch-size-height: var(--dockv-switch-sm-height);
+  --dockv-switch-size-width: var(--dockv-switch-sm-width);
+  --dockv-switch-size-font-size: var(--dockv-font-size-sm);
+}
+
+:host([size='md']) {
+  --dockv-switch-size-height: var(--dockv-switch-md-height);
+  --dockv-switch-size-width: var(--dockv-switch-md-width);
+  --dockv-switch-size-font-size: var(--dockv-font-size-md);
+}
+
+:host([size='lg']) {
+  --dockv-switch-size-height: var(--dockv-switch-lg-height);
+  --dockv-switch-size-width: var(--dockv-switch-lg-width);
+  --dockv-switch-size-font-size: var(--dockv-font-size-h6);
+}
+
+/* 轨道和滑块轮廓形态（圆角） */
+.dockv-switch.dockv-switch-round {
+  --dockv-switch-track-radius: var(--dockv-border-radius-md);
+  --dockv-switch-thumb-radius: var(--dockv-border-radius-sm);
+}
+
+.dockv-switch.dockv-switch-capsule {
+  --dockv-switch-track-radius: var(--dockv-border-radius-full);
+  --dockv-switch-thumb-radius: var(--dockv-border-radius-full);
+}
+
+.dockv-switch.dockv-switch-sharp {
+  --dockv-switch-track-radius: var(--dockv-border-radius-sq);
+  --dockv-switch-thumb-radius: var(--dockv-border-radius-sq);
+}
+
+/* 标签位置 */
+/* 默认 end 直接沿用 DOM 顺序（开关在前、标签在后）；start 通过 row-reverse 视觉翻转 */
+.dockv-switch.dockv-switch-label-start {
+  flex-direction: row-reverse;
+}
+
+/* 默认插槽无有效内容时收起标签区域与间距 */
+.dockv-switch:not(.dockv-switch-has-label) .dockv-switch-label {
+  display: none;
+}
+
+/* 原生 input：视觉隐藏但保留可聚焦与 label 激活 */
+.dockv-switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 轨道 */
+.dockv-switch-track {
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--dockv-switch-track-width, var(--dockv-switch-size-width));
+  height: var(--dockv-switch-track-height, var(--dockv-switch-size-height));
+  border-radius: var(--dockv-switch-track-radius);
+  background: var(--dockv-switch-track-off-bg);
+  box-shadow: inset 0 0 0 1px var(--dockv-switch-track-off-ring);
+  /* 负 inset 时滑块会溢出轨道，绝不裁剪 */
+  overflow: visible;
+  transition: background-color var(--dockv-switch-transition-duration)
+    var(--dockv-switch-transition-easing);
+}
+
+/* 滑块 */
+.dockv-switch-thumb {
+  position: absolute;
+  top: var(--dockv-switch-thumb-inset);
+  left: var(--dockv-switch-thumb-inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--dockv-switch-thumb-size);
+  height: var(--dockv-switch-thumb-size);
+  border-radius: var(--dockv-switch-thumb-radius);
+  background: var(--dockv-switch-thumb-bg);
+  box-shadow: var(--dockv-switch-thumb-shadow);
+  transition:
+    transform var(--dockv-switch-transition-duration) var(--dockv-switch-transition-easing),
+    width var(--dockv-switch-transition-duration) var(--dockv-switch-transition-easing);
+}
+
+/* 状态：开 / hover / active */
+.dockv-switch-input:checked + .dockv-switch-track {
+  background: var(--dockv-switch-track-on-bg);
+  box-shadow: none;
+}
+
+.dockv-switch-input:checked + .dockv-switch-track .dockv-switch-thumb {
+  transform: translateX(var(--dockv-switch-thumb-travel));
+}
+
+.dockv-switch:not(.dockv-switch-disabled):hover .dockv-switch-track {
+  background: var(--dockv-switch-track-off-bg-hover);
+}
+
+.dockv-switch:not(.dockv-switch-disabled):hover .dockv-switch-input:checked + .dockv-switch-track {
+  background: var(--dockv-switch-track-on-bg-hover);
+}
+
+.dockv-switch:not(.dockv-switch-disabled) .dockv-switch-input:checked:active + .dockv-switch-track {
+  background: var(--dockv-switch-track-on-bg-active);
+}
+
+/* 按下但尚未切换时，滑块朝轨道中心方向拉伸 */
+/* 增加实际宽度而不是 scaleX，保证胶囊/圆角轮廓不变形 */
+.dockv-switch:not(.dockv-switch-disabled):not(.dockv-switch-loading)
+  .dockv-switch-input:not(:checked):active
+  + .dockv-switch-track
+  .dockv-switch-thumb {
+  width: calc(var(--dockv-switch-thumb-size) + var(--dockv-switch-thumb-stretch-extra));
+}
+.dockv-switch:not(.dockv-switch-disabled):not(.dockv-switch-loading)
+  .dockv-switch-input:checked:active
+  + .dockv-switch-track
+  .dockv-switch-thumb {
+  width: calc(var(--dockv-switch-thumb-size) + var(--dockv-switch-thumb-stretch-extra));
+  transform: translateX(var(--dockv-switch-thumb-travel-stretched));
+}
+
+/* 焦点环 */
+.dockv-switch-input:focus-visible + .dockv-switch-track {
+  outline: 2px solid var(--dockv-switch-focus-color);
+  outline-offset: var(--dockv-switch-focus-offset);
+}
+
+/* 禁用态 */
+.dockv-switch.dockv-switch-disabled {
+  cursor: not-allowed;
+}
+.dockv-switch.dockv-switch-disabled .dockv-switch-label {
+  color: var(--dockv-color-text-3);
+}
+.dockv-switch-input:disabled + .dockv-switch-track {
+  background: var(--dockv-switch-disabled-track-bg);
+}
+.dockv-switch-input:disabled:checked + .dockv-switch-track {
+  background: var(--dockv-switch-disabled-on-bg);
+}
+.dockv-switch-input:disabled + .dockv-switch-track .dockv-switch-thumb {
+  background: var(--dockv-switch-disabled-thumb-bg);
+}
+
+/* 加载态 */
+.dockv-switch.dockv-switch-loading {
+  cursor: progress;
+}
+.dockv-switch-spinner {
+  display: block;
+  box-sizing: border-box;
+  width: var(--dockv-switch-loading-spinner-size);
+  height: var(--dockv-switch-loading-spinner-size);
+  border: 1.5px solid var(--dockv-switch-spinner-color);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: dockv-switch-spin 0.8s linear infinite;
+}
+
+@keyframes dockv-switch-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 标签文字 */
+.dockv-switch-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--dockv-switch-label-color);
+  font-size: var(--dockv-switch-label-font-size);
+  line-height: 1.4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 减弱动效 */
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --dockv-switch-thumb-stretch: 1;
+  }
+
+  .dockv-switch-track,
+  .dockv-switch-thumb {
+    transition: none;
+  }
+}
+
+/* 强制高对比度 */
+@media (forced-colors: active) {
+  .dockv-switch-track {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+    background: ButtonFace;
+  }
+
+  .dockv-switch-input:checked + .dockv-switch-track {
+    outline-color: Highlight;
+    background: Highlight;
+  }
+
+  /* 强制高对比度下，hover / active 也要保持 Highlight / HighlightText 配对，不能被普通状态的背景色覆盖成同色 */
+  .dockv-switch:not(.dockv-switch-disabled):hover .dockv-switch-track {
+    background: ButtonFace;
+  }
+
+  .dockv-switch:not(.dockv-switch-disabled):hover .dockv-switch-input:checked + .dockv-switch-track,
+  .dockv-switch:not(.dockv-switch-disabled) .dockv-switch-input:checked:active + .dockv-switch-track {
+    background: Highlight;
+    outline-color: Highlight;
+  }
+
+  .dockv-switch-thumb {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+  }
+
+  /* checked 滑块保留 ButtonText 边框，MUI 等类似滑块大于轨道的开关仍可辨认 */
+  .dockv-switch-input:checked + .dockv-switch-track .dockv-switch-thumb {
+    background: HighlightText;
+  }
+
+  .dockv-switch-input:focus-visible + .dockv-switch-track {
+    outline: 2px solid Highlight;
+  }
+
+  .dockv-switch-input:disabled + .dockv-switch-track {
+    outline-color: GrayText;
+    background: Canvas;
+  }
+
+  .dockv-switch-input:disabled + .dockv-switch-track .dockv-switch-thumb {
+    border-color: GrayText;
+    background: Canvas;
+  }
+}

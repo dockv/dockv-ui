@@ -39,7 +39,7 @@
     "dist"
   ],
   "scripts": {
-    "dev": "pnpm dev:docs & pnpm dev:storybook",
+    "dev": "pnpm dev:docs --host & pnpm dev:storybook",
     "dev:docs": "vitepress dev docs",
     "dev:storybook": "storybook dev -p 6006",
     "test": "vitest run --project=unit",

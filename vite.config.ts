@@ -62,5 +62,8 @@ const umdConfig: UserConfig = {
 
 export default defineConfig(({ mode }) => {
   // 默认构建（production / es）产出 ES，--mode umd 时产出 UMD
-  return mode === "umd" ? umdConfig : esConfig;
+  const allowedHosts = ["preview-ui.dockv.cc"];
+  return mode === "umd"
+    ? { ...umdConfig, server: { allowedHosts } }
+    : { ...esConfig, server: { allowedHosts } };
 });
