@@ -15,6 +15,12 @@ export default defineConfig({
       },
     },
   },
+  // 允许预览环境通过自定义域名访问文档开发服务器
+  vite: {
+    server: {
+      allowedHosts: ["preview-ui.dockv.cc"],
+    },
+  },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: { src:'/logo.png',alt:'' },
@@ -31,32 +37,38 @@ export default defineConfig({
         ]
       },
       {
-        text: '基础',
+        text: 'Base 基础',
         items: [
           { text: 'Icon | 图标', link: '/components/icon' },
           { text: 'Button | 按钮', link: '/components/button' },
         ]
       },
       {
-        text: '布局',
+        text: 'Form 表单',
+        items: [
+          { text: 'Switch | 开关', link: '/components/switch' },
+        ]
+      },
+      {
+        text: 'Layout 布局',
         items: [
           { text: 'Divider | 分隔线', link: '/components/divider' },
         ]
       },
       {
-        text: '展示',
+        text: 'Display 展示',
         items: [
           { text: 'Tag | 标签', link: '/components/tag' },
         ]
       },
       {
-        text: '反馈',
+        text: 'Feedback 反馈',
         items: [
           { text: 'Notification | 通知', link: '/components/notification' },
         ]
       },
       {
-        text: 'Tokens 设计变量',
+        text: 'Design Tokens 设计变量',
         link: '/tokens'
       },
       {

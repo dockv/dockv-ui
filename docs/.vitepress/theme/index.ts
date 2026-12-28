@@ -14,6 +14,9 @@ import ColorToken from "../components/ColorToken.vue";
 import FontToken from "../components/FontToken.vue";
 import IconSizeToken from "../components/IconSizeToken.vue";
 import NotificationPositionDemo from "../components/NotificationPositionDemo.vue";
+import SwitchFormDemo from "../components/SwitchFormDemo.vue";
+import SwitchChangeDemo from "../components/SwitchChangeDemo.vue";
+import SwitchStatusDemo from "../components/SwitchStatusDemo.vue";
 import Palette from "../components/Palette.vue";
 import RadiusToken from "../components/RadiusToken.vue";
 import SpacingToken from "../components/SpacingToken.vue";
@@ -33,6 +36,12 @@ registerLocale("ja-JP", ja_JP);
 const DockvButton = defineComponent({
   setup(_props, { slots }) {
     return () => h("dv-button", null, slots.default?.());
+  },
+});
+
+const DockvSwitch = defineComponent({
+  setup(_props, { slots }) {
+    return () => h("dv-switch", null, slots.default?.());
   },
 });
 
@@ -77,12 +86,16 @@ export default {
     app.component("FontToken", FontToken);
     app.component("IconSizeToken", IconSizeToken);
     app.component("NotificationPositionDemo", NotificationPositionDemo);
+    app.component("SwitchFormDemo", SwitchFormDemo);
+    app.component("SwitchChangeDemo", SwitchChangeDemo);
+    app.component("SwitchStatusDemo", SwitchStatusDemo);
     app.component("RadiusToken", RadiusToken);
     app.component("SpacingToken", SpacingToken);
     app.component("ThemeToggle", ThemeToggle);
     app.component("TagMatrix", TagMatrix);
     app.component("TagSizeShapeMatrix", TagSizeShapeMatrix);
     app.component("dv-button", DockvButton);
+    app.component("dv-switch", DockvSwitch);
     app.component("dv-notification", DockvNotification);
     app.component("dv-tag", DockvTag);
   },

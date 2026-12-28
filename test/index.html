@@ -913,5 +913,92 @@
         write("异常：checkable 模式下不应触发 dv-click");
       });
     </script>
+    <h2>Switch · 基础</h2>
+    <div class="row">
+      <dv-switch>默认关闭</dv-switch>
+      <dv-switch checked>默认开启</dv-switch>
+      <dv-switch checked>标签在后（默认）</dv-switch>
+      <dv-switch checked label-position="start">标签在前</dv-switch>
+      <dv-switch checked label-position="end">标签在后（显式 end）</dv-switch>
+      <dv-switch checked aria-label="无可见标签"></dv-switch>
+    </div>
+    <p class="tip">检查点：点击轨道、点击文字、键盘 Space 都能切换；无标签开关应由 aria-label 命名。</p>
+
+    <h2>Switch · 尺寸与形状</h2>
+    <div class="row">
+      <dv-switch size="sm" checked>sm</dv-switch>
+      <dv-switch size="md" checked>md</dv-switch>
+      <dv-switch size="lg" checked>lg</dv-switch>
+      <dv-switch capsule checked>capsule</dv-switch>
+      <dv-switch round checked>round</dv-switch>
+      <dv-switch sharp checked>sharp</dv-switch>
+    </div>
+    <p class="tip">检查点：三种尺寸和三种形状属性切换时尺寸不跳动。</p>
+
+    <h2>Switch · 颜色</h2>
+    <div class="row">
+      <dv-switch checked color="#34C759">系统绿</dv-switch>
+      <dv-switch checked color="rgb(255, 165, 0)">自定义橙</dv-switch>
+      <dv-switch checked color="hsl(350, 78%, 55%)">自定义红</dv-switch>
+      <dv-switch checked color="var(--dockv-color-vocaloid-miku)">初音未来绿</dv-switch>
+    </div>
+
+    <h2>Switch · 禁用与加载</h2>
+    <div class="row">
+      <dv-switch disabled>禁用关闭</dv-switch>
+      <dv-switch checked disabled>禁用开启</dv-switch>
+      <dv-switch loading>加载中</dv-switch>
+      <dv-switch checked loading>加载中（开）</dv-switch>
+      <dv-switch disabled loading>禁用优先</dv-switch>
+    </div>
+    <p class="tip">检查点：禁用态仍能区分开 / 关；加载态保留焦点且不可切换。</p>
+
+    <h2>Switch · iOS / MUI 配方</h2>
+    <div class="row" style="padding: 8px 4px">
+      <dv-switch
+        checked
+        style="--dockv-switch-track-width: 51px; --dockv-switch-track-height: 31px; --dockv-switch-thumb-inset: 2px; --dockv-switch-color: #34C759">
+        iOS 风格
+      </dv-switch>
+      <dv-switch
+        checked
+        style="--dockv-switch-track-width: 34px; --dockv-switch-track-height: 14px; --dockv-switch-thumb-inset: -3px">
+        MUI 风格
+      </dv-switch>
+    </div>
+    <p class="tip">检查点：iOS 滑块完整在轨道内；MUI 滑块上下左右溢出且不被裁剪。</p>
+
+    <h2>Switch · 表单与事件</h2>
+    <form id="switch-form" class="row">
+      <dv-switch id="switch-form-notify" name="notify" value="1" checked>启用通知</dv-switch>
+      <dv-switch id="switch-form-auto" name="autoRenew" value="yes">自动续费</dv-switch>
+      <button type="reset">重置表单</button>
+    </form>
+    <p class="tip" id="switch-form-log">FormData: 等待初始化。</p>
+    <div class="row">
+      <label for="switch-external">外部 label for</label>
+      <dv-switch id="switch-external">外部标签激活</dv-switch>
+      <dv-switch id="switch-event">dv-change 日志</dv-switch>
+    </div>
+    <p class="tip" id="switch-event-log">事件日志将输出到这里。</p>
+    <script type="module">
+      const form = document.querySelector("#switch-form");
+      const formLog = document.querySelector("#switch-form-log");
+      const updateFormLog = () => {
+        const data = new FormData(form);
+        formLog.textContent = `FormData: notify=${data.get("notify") ?? "(未提交)"}, autoRenew=${data.get("autoRenew") ?? "(未提交)"}`;
+      };
+      form.addEventListener("dv-change", updateFormLog);
+      form.addEventListener("reset", () => setTimeout(updateFormLog));
+      updateFormLog();
+
+      const eventSwitch = document.querySelector("#switch-event");
+      const eventLog = document.querySelector("#switch-event-log");
+      eventSwitch.addEventListener("dv-change", (e) => {
+        const detail = e.detail;
+        eventLog.textContent = `dv-change: checked=${detail.checked} value=${detail.value} originalEvent=${detail.originalEvent.type}`;
+      });
+    </script>
+
   </body>
 </html>

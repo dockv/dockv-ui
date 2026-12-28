@@ -5,6 +5,14 @@ export { Icon } from "./components/icon.ts";
 export { Button } from "./components/button.ts";
 export type { ButtonType, ButtonVariant, ButtonSize, NativeType } from "./components/button.ts";
 
+// dv-switch 开关组件
+export { Switch } from "./components/switch.ts";
+export type {
+  SwitchSize,
+  SwitchLabelPosition,
+  SwitchChangeEventDetail,
+} from "./components/switch.ts";
+
 // dv-divider 分割线组件
 export { Divider } from "./components/divider.ts";
 export type {

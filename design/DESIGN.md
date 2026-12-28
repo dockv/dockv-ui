@@ -179,3 +179,20 @@ minify 时保留 `/*! DockV UI vX | MIT | https://... */`，任何拿到文件�
 - ✅ Safari
 - ⚠️ Electron / Tauri / WebView（基于上述内核，自动兼容）
 - ❌ IE 及以下版本
+
+## 后续支持
+
+🟢 第一层：架构
+Web Components + DOM Scope + Framework Agnostic + Thin Adapter
+
+🔵 第二层：产品
+Interactive Documentation + Playground + Code Generator + Beginner/Expert
+
+🟣 第三层：Design System
+Token + DSM + Theme + Scoped Theme
+
+🟠 第四层：知识
+Design Rationale + Implementation Process + Engineering Decisions
+
+🟡 第五层：AI
+MCP + Skills + AI-readable Component Schema
